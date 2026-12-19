@@ -12,16 +12,21 @@ const NUM = new Set(['odds_taken', 'stake_units', 'model_p', 'model_ev', 'close_
 const MARKETS = ['spread', 'total', 'moneyline'];
 const GOAL = 200;
 const FEATURE_LABELS = {
-  elo_diff: 'Elo edge, home minus away (incl. home field)', off_h: 'Home scoring form: points for',
-  def_h: 'Home scoring form: points against', off_a: 'Away scoring form: points for',
-  def_a: 'Away scoring form: points against', off_sum: 'Combined scoring for', def_sum: 'Combined scoring against',
+  elo_diff: 'Elo edge, home minus away (incl. home field)', off_h: 'Home scoring form: scored per game',
+  def_h: 'Home scoring form: allowed per game', off_a: 'Away scoring form: scored per game',
+  def_a: 'Away scoring form: allowed per game', off_sum: 'Combined scoring for', def_sum: 'Combined scoring against',
+  rest_h: 'Home days of rest', rest_a: 'Away days of rest', b2b_h: 'Home on a back-to-back', b2b_a: 'Away on a back-to-back',
+  three_in_four_h: 'Home: 3rd game in 4 nights', three_in_four_a: 'Away: 3rd game in 4 nights', neutral: 'Neutral site',
+  sp_ra_h: 'Home starter (pitcher / goalie): allowed in his starts (form)', sp_ra_a: 'Away starter (pitcher / goalie): allowed in his starts (form)',
+  park_runs: 'Ballpark: total runs per game (form)',
   rest_diff: 'Rest advantage, home minus away (days)', wind: 'Wind (mph)', cold: 'Cold game (under 35F)',
   dome: 'Dome / closed roof', div_game: 'Division game',
   away_travel_km: 'Away travel distance (km)', home_travel_km: 'Home travel distance (km)',
   away_tz_shift: 'Away time-zone shift (hours)', home_tz_shift: 'Home time-zone shift (hours)',
   away_body_clock: 'Away body-clock disadvantage', home_body_clock: 'Home body-clock disadvantage', altitude: 'Altitude',
 };
-const YES_NO = new Set(['cold', 'dome', 'div_game', 'away_body_clock', 'home_body_clock']);
+const YES_NO = new Set(['cold', 'dome', 'div_game', 'away_body_clock', 'home_body_clock', 'b2b_h', 'b2b_a',
+  'three_in_four_h', 'three_in_four_a', 'neutral']);
 
 // ---------- tiny DOM helpers (textContent only, so ESPN text is never parsed as HTML) ----------
 const maker = ns => (tag, props = {}, ...kids) => {
@@ -56,10 +61,14 @@ const getJSON = async (url, src) => {
     return res.ok ? { json: await res.json(), src, time: res.headers.get('last-modified') } : null;
   } catch { return null; } finally { clearTimeout(t); }
 };
-let nfl = null, bt = null;
-const ready = Promise.all([getJSON('data/nfl.json'), getJSON('data/backtest.json')])
-  .then(([a, b]) => { nfl = a?.json ?? null; bt = b?.json ?? null; });
-const modelFor = e => nfl?.games?.find(g => String(g.espn) === e.id);
+// Every league has data/<league>.json (model + picks) and a backtest file; models.json summarises them.
+const models = {}, backtests = {};
+let summary = null;
+const loadModel = async id => (id in models ? models[id] : (models[id] = (await getJSON(`data/${id}.json`))?.json ?? null));
+const loadBacktest = async id => (id in backtests ? backtests[id]
+  : (backtests[id] = (await getJSON(id === 'nfl' ? 'data/backtest.json' : `data/backtest_${id}.json`))?.json ?? null));
+const ready = getJSON('data/models.json').then(r => { summary = r?.json ?? null; });
+const modelFor = (league, e) => models[league]?.games?.find(g => String(g.espn) === e.id);
 
 function parseEvent(ev) {
   const c = ev.competitions?.[0] ?? {};
@@ -76,8 +85,10 @@ function parseEvent(ev) {
 const cache = {};
 async function loadLeague(id) {
   const l = LEAGUES.find(x => x.id === id);
+  loadModel(id);
   const r = (await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${l.path}/scoreboard`, 'live'))
     ?? (await getJSON(`data/espn/${id}.json`, 'snapshot'));
+  await loadModel(id);
   return (cache[id] = { league: id, src: r?.src ?? 'none', time: r?.time, events: (r?.json?.events ?? []).map(parseEvent) });
 }
 
@@ -138,7 +149,7 @@ function projected(g) {
 }
 
 function card(e, league) {
-  const g = league === 'nfl' ? modelFor(e) : null, p = projected(g), o = e.odds, started = e.status.state !== 'pre';
+  const g = modelFor(league, e), p = projected(g), o = e.odds, started = e.status.state !== 'pre';
   return h('a', { class: 'card', href: `#/game/${league}/${encodeURIComponent(e.id)}` },
     h('div', { class: 'meta' }, h('span', {}, statusText(e)),
       g?.bets?.some(b => b.pick) ? h('span', { class: 'badge pick' }, 'MODEL PICK') : null),
@@ -158,7 +169,7 @@ async function viewGame(league, id, stale) {
   const e = d.events.find(x => x.id === id);
   main.replaceChildren(h('p', {}, h('a', { href: '#/live' }, '← Live board')));
   if (!e) return main.append(h('p', {}, 'Game not found in the current data.'));
-  const g = league === 'nfl' ? modelFor(e) : null, p = projected(g);
+  const g = modelFor(league, e), p = projected(g), mdl = models[league];
   const started = e.status.state !== 'pre';
   main.append(
     h('h1', {}, `${e.away.name} at ${e.home.name}`),
@@ -166,8 +177,13 @@ async function viewGame(league, id, stale) {
       h('p', { class: 'mute' }, [statusText(e), e.venue].filter(Boolean).join(' · '))));
   if (g && p) main.append(h('p', {}, `Projected score: ${g.away} ${p.away.toFixed(1)} – ${g.home} ${p.home.toFixed(1)} (margin ${g.pred_margin.toFixed(1)}, total ${g.pred_total.toFixed(1)})`));
   main.append(h('h2', {}, 'Markets'), marketTable(e, league, g));
-  if (g) main.append(h('h2', {}, 'Model features'), featureTable(g.features));
-  else main.append(h('p', { class: 'warn' }, 'No model for this sport yet: market-implied view only.'));
+  if (mdl?.why) main.append(h('p', { class: 'mute' }, `What drives this sport's model: ${mdl.why}`));
+  if (g) main.append(h('p', { class: mdl?.settings?.pick_markets?.length ? 'mute' : 'warn' },
+    mdl?.settings?.pick_markets?.length ? `Official picks for this sport: ${mdl.settings.pick_markets.join(', ')} (other markets show model numbers only).`
+      : 'No official picks for this sport: no market beat the closing line in the backtest. Model numbers are for research.'),
+    h('h2', {}, 'Model features'), featureTable(g.features));
+  else main.append(h('p', { class: 'warn' }, mdl ? 'The model has no line for this game yet: market-implied view only.'
+    : 'No model data for this sport yet: market-implied view only.'));
 }
 
 function sideRows(e, g) {
@@ -191,8 +207,8 @@ function marketTable(e, league, g) {
   return h('div', { class: 'scroll' }, h('table', {},
     h('thead', {}, h('tr', {}, head.map((t, i) => h('th', { class: i > 1 ? 'num' : '' }, t)))),
     h('tbody', {}, rows.map(r => {
-      const pair = rows.filter(x => x.market === r.market), other = pair.find(x => x !== r);
-      const nv = pair.length === 2 && r.dec && other.dec ? devig(r.dec, other.dec) : null;
+      const pair = rows.filter(x => x.market === r.market); // 2 sides, or 3 for a soccer moneyline
+      const nv = pair.length >= 2 && pair.every(x => x.dec) ? (1 / r.dec) / pair.reduce((t, x) => t + 1 / x.dec, 0) : null;
       return h('tr', {}, h('td', {}, r.market), h('td', {}, r.bet),
         h('td', { class: 'num' }, r.dec ? fmtAm(decimalToAmerican(r.dec)) : '–'), h('td', { class: 'num' }, pct(nv)),
         ...(g ? [h('td', { class: 'num' }, pct(r.p)), h('td', { class: 'num' }, signedEl(r.ev)),
@@ -213,11 +229,22 @@ function featureTable(f = {}) {
 }
 
 // ---------- Section 2: Lab ----------
-function viewLab() {
+let labLeague = 'nfl';
+function viewLab(stale) {
   main.append(h('h1', {}, 'Lab'), h('h2', {}, 'Backtest tuner'));
   const box = h('div');
-  main.append(box, h('h2', {}, 'Live bet tracker'));
-  tuner(box);
+  const pick = h('select', { 'aria-label': 'Backtest league', onchange: () => { labLeague = pick.value; show(); } },
+    LEAGUES.map(l => h('option', { value: l.id }, l.label)));
+  pick.value = labLeague;
+  const show = async () => {
+    box.replaceChildren(h('p', { class: 'mute' }, 'Loading backtest…'));
+    const want = labLeague, b = await loadBacktest(want), mdl = await loadModel(want);
+    if (stale() || want !== labLeague) return;
+    box.replaceChildren();
+    tuner(box, b, mdl?.settings, want);
+  };
+  main.append(h('label', { class: 'row' }, 'League', pick), box, h('h2', {}, 'Live bet tracker'));
+  show();
   tracker();
   main.append(h('h2', {}, 'Settings'), settingsPanel());
 }
@@ -259,8 +286,10 @@ function curve(vals) {
     s('polyline', { class: 'line', 'vector-effect': 'non-scaling-stroke', points: vals.map((v, i) => `${(i / (n - 1 || 1)) * W},${y(v)}`).join(' ') }));
 }
 
-function tuner(box) {
-  if (!bt) return box.append(h('p', { class: 'mute' }, 'Backtest data unavailable.'));
+function tuner(box, bt, st0 = {}, league = 'nfl') {
+  if (!bt?.bets?.length) return box.append(h('p', { class: 'mute' }, 'Backtest data unavailable for this league.'));
+  const why = league === 'nfl' ? summary?.leagues?.nfl?.why : summary?.leagues?.[league]?.why;
+  if (why) box.append(h('p', { class: 'mute' }, `Model focus: ${why}`));
   const rows = bt.bets.map(r => Object.fromEntries(bt.cols.map((c, i) => [c, r[i]]))).sort((a, b) => (a.gameday < b.gameday ? -1 : a.gameday > b.gameday ? 1 : 0));
   const seasons = [...new Set(rows.map(r => r.season))].sort((a, b) => a - b);
   const out = h('div');
@@ -270,7 +299,7 @@ function tuner(box) {
     const o = h('output', {}, `${value}${unit}`);
     return { input, el: [input, o] };
   };
-  const st0 = nfl?.settings || {}; // defaults come from model.py via nfl.json
+  st0 = st0 || {}; // defaults come from model.py / sports.py via <league>.json
   const ev = range(0, 20, 0.5, (st0.min_ev ?? 0.03) * 100, '%'), kelly = range(0.1, 1, 0.05, st0.kelly ?? 0.25, ''), cap = range(0.5, 5, 0.5, (st0.max_stake ?? 0.02) * 100, '%');
   const sel = v => { const e = h('select', { onchange: upd }, seasons.map(y => h('option', { value: y }, y))); e.value = v; return e; };
   const from = sel(seasons[0]), to = sel(seasons.at(-1));
@@ -304,7 +333,11 @@ function tuner(box) {
           return h('tr', {}, h('td', {}, name), h('td', { class: 'num' }, st.n), h('td', { class: 'num' }, pct(st.win)),
             h('td', { class: 'num' }, signedEl(st.roi)), h('td', { class: 'num' }, st.ci ? `${signed(st.ci[0])} to ${signed(st.ci[1])}` : '–'));
         })))),
-      h('p', { class: 'mute' }, `MAE (points) margin: model ${bt.mae?.margin_model} vs market ${bt.mae?.margin_market}; total: model ${bt.mae?.total_model} vs market ${bt.mae?.total_market}.`),
+      h('p', { class: 'mute' }, [
+        isNum(bt.mae?.margin_market) ? `Margin MAE: model ${bt.mae.margin_model} vs market ${bt.mae.margin_market}.` : null,
+        isNum(bt.mae?.total_market) ? `Total MAE: model ${bt.mae.total_model} vs market ${bt.mae.total_market}.` : null,
+        isNum(bt.mae?.brier_market) ? `Home-win Brier (lower is better): model ${bt.mae.brier_model} vs market ${bt.mae.brier_market}.` : null,
+      ].filter(Boolean).join(' ')),
       h('div', { class: 'cols' },
         h('div', {}, h('h3', {}, `Bankroll (start 100, end ${bankroll.length ? bankroll.at(-1).toFixed(1) : '100.0'})`), bankroll.length ? curve([100, ...bankroll]) : h('p', { class: 'mute' }, 'No bets selected.')),
         h('div', {}, h('h3', {}, 'ROI by season'), bars(bySeason, 'ROI by season')),
@@ -461,11 +494,16 @@ function parseCSV(t) {
 }
 
 function settingsPanel() {
-  const st = nfl?.settings;
-  return h('div', { class: 'panel' }, st
-    ? h('dl', {}, Object.entries(st).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, Array.isArray(v) ? v.join(', ') : String(v))]))
-    : h('p', { class: 'mute' }, 'nfl.json unavailable.'),
-    h('p', { class: 'mute' }, 'Model settings change in model.py; the site rebuilds automatically.'));
+  const L = summary?.leagues;
+  return h('div', { class: 'panel' }, L
+    ? h('div', { class: 'scroll' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['League', 'Official pick markets', 'What the model weighs'].map(t => h('th', {}, t)))),
+      h('tbody', {}, LEAGUES.filter(l => L[l.id]).map(l => h('tr', {}, h('td', {}, l.label),
+        h('td', {}, L[l.id].pick_markets?.length ? L[l.id].pick_markets.join(', ') : 'none yet'), h('td', {}, L[l.id].why ?? ''))))))
+    : h('p', { class: 'mute' }, 'models.json unavailable.'),
+    h('p', { class: 'mute' }, 'A market gets official picks only when its backtest ROI stays above zero at 95% confidence on 200+ bets. ' +
+      'Min EV 3%, max EV 15% (bigger "edges" lost in the backtest), quarter Kelly, 2% cap. ' +
+      'Settings change in model.py (NFL) and sports.py (other sports); the site rebuilds automatically.'));
 }
 
 route();

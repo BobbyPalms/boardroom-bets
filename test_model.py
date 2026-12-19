@@ -38,3 +38,47 @@ assert (a.loc[a.stadium_id == "LON00", "away_travel_km"] > 5000).all()
 odd = m.build_features(games.assign(stadium_id="XXX00").head(50))
 assert odd[m.GEO_X].notna().all().all() and odd[m.GEO_X].abs().sum().sum() == 0
 print("all checks passed")
+
+# ---------- other sports (sports.py), on synthetic games so the check needs no download ----------
+import numpy as np
+import sports as sp
+
+rng = np.random.default_rng(1)
+rows = []
+for i in range(400):
+    h, a = rng.choice(["A", "B", "C", "D"], 2, replace=False)
+    hs, as_ = rng.poisson(1.5), rng.poisson(1.2)
+    rows.append(dict(game_id=str(i), season=2020 + i // 100, start=f"{2020 + i // 100}-01-01T00:00Z{i:04d}",
+                     gameday=str(pd.Timestamp(f"{2020 + i // 100}-01-01") + pd.Timedelta(days=(i % 100) // 2))[:10],
+                     home_id=h, away_id=a, home_team=h, away_team=a, home_score=hs, away_score=as_, neutral=0,
+                     venue_id=h, home_sp=f"p{h}", away_sp=f"p{a}", home_moneyline=-120, away_moneyline=250,
+                     draw_moneyline=240, spread_line=0.5, home_spread_odds=-110, away_spread_odds=-110,
+                     total_line=2.5, over_odds=-110, under_odds=-110))
+syn = pd.DataFrame(rows)
+cols = ["elo_diff", "off_h", "def_h", "off_a", "def_a", "rest_h", "sp_ra_h", "park_runs"]
+for lg in ("epl", "nhl", "mlb", "nba"):
+    a = sp.build_features(syn, lg)
+    g2 = syn.copy()
+    fut = g2.season >= 2022
+    g2.loc[fut, ["home_score", "away_score"]] = g2.loc[fut, ["away_score", "home_score"]].values
+    b = sp.build_features(g2, lg)
+    before = a.season < 2022
+    assert np.allclose(a.loc[before, cols].values, b.loc[before, cols].values), f"{lg}: future leaked"
+    first = a[~before].index[0]
+    assert np.allclose(a.loc[first, cols].values.astype(float), b.loc[first, cols].values.astype(float)), f"{lg}: own result leaked"
+    m = sp.fit(a[a.season < 2023], lg)
+    r = next(sp.predict(a[a.season == 2023], m).itertuples())
+    pr = sp.side_probs(r, m)
+    ml = [v[0] for k, v in pr.items() if k[0] == "moneyline"]
+    assert abs(sum(ml) - 1) < 1e-6, f"{lg}: moneyline probabilities must sum to 1"
+    if ("total", "over") in pr:
+        assert abs(pr[("total", "over")][0] + pr[("total", "under")][0] + pr[("total", "over")][1] - 1) < 1e-6
+assert sp.grade(pd.Series(dict(market="moneyline", side="home", result=0, dec=2.0, three_way=True))) == -1  # soccer draw
+assert abs(sp.grade(pd.Series(dict(market="moneyline", side="draw", result=0, dec=3.4))) - 2.4) < 1e-9
+assert sp.grade(pd.Series(dict(market="moneyline", side="home", result=0, dec=2.0))) == 0                   # 2-way tie push
+assert abs(sp.grade(pd.Series(dict(market="spread", side="away", result=1, spread_line=1.5, dec=2.2))) - 1.2) < 1e-9  # puck line
+bad = sp.drop_bad_prices(pd.DataFrame(dict(home_moneyline=[120.0, -150.0], away_moneyline=[130.0, 130.0],
+    home_spread_odds=[-110.0] * 2, away_spread_odds=[-110.0] * 2, spread_line=[1.5] * 2,
+    over_odds=[-110.0] * 2, under_odds=[-110.0] * 2, total_line=[6.5] * 2)), "nhl")
+assert bad.home_moneyline.isna().tolist() == [True, False]   # +120/+130 implies negative vig: not a real market
+print("sports checks passed")

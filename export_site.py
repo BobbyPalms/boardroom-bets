@@ -1,6 +1,7 @@
-"""Write the static site's data: site/data/nfl.json, backtest.json, espn/<league>.json.
+"""Write the static site's data: site/data/<league>.json (model + picks), backtest.json (NFL),
+backtest_<league>.json (other sports), models.json (per-sport summary), espn/<league>.json.
 
-  python model.py refresh && python export_site.py
+  python model.py refresh && python fetch_history.py && python export_site.py
 Run by .github/workflows/site.yml on a schedule. The site falls back to a market-only view if a file is missing.
 """
 import json
@@ -12,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 import model as m
+import sports as sp
 
 OUT = Path("site/data")
 LEAGUES = {"nfl": "football/nfl", "ncaaf": "football/college-football", "nba": "basketball/nba",
@@ -83,6 +85,53 @@ def nfl_games(f):
                                              pick_markets=sorted(m.PICK_MARKETS)), games=games)
 
 
+SPORT_FEATURES = ["elo_diff", "off_h", "def_h", "off_a", "def_a", "rest_h", "rest_a"]
+EXTRA_FEATURES = {"b2b": ["b2b_h", "b2b_a"], "three_in_four": ["three_in_four_h", "three_in_four_a"],
+                  "neutral": ["neutral"], "sp": ["sp_ra_h", "sp_ra_a"], "park": ["park_runs"]}
+
+
+def sport_export(lg):
+    """Same files and shape as NFL for one other league; returns its summary for models.json."""
+    f = sp.load(lg)
+    bets, comp = sp.walk_forward(f, lg, min_ev=0.0)
+    st = sp.summary(bets, comp)
+    picks = sp.pick_markets(st)
+    cols = ["season", "gameday", "game_id", "market", "bet", "p", "dec", "ev", "profit"]
+    write(f"backtest_{lg}.json", dict(generated=NOW, mae={k: st.get(k) for k in (
+        "margin_model", "margin_market", "total_model", "total_market", "brier_model", "brier_market")},
+        cols=cols, bets=bets[cols].values.tolist() if not bets.empty else []))
+    played = f[f.result.notna()]
+    soon = str((pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=1)).date())
+    up = f[f.result.isna() & f.home_moneyline.notna() & (f.gameday >= soon)]  # skips postponed games
+    feats = SPORT_FEATURES + [c for e in sp.SPORTS[lg]["extra"] for c in EXTRA_FEATURES[e]]
+    games = []
+    if not up.empty:
+        mdl = sp.fit(played, lg)
+        up = sp.predict(up, mdl)
+        cand = sp.candidate_bets(up, mdl, min_ev=-1.0)
+        for r in up.itertuples():
+            pr = sp.side_probs(r, mdl)
+            gb = cand[cand.game_id == r.game_id] if not cand.empty else cand
+            games.append(dict(
+                game_id=r.game_id, espn=r.game_id, gameday=r.gameday, gametime=r.start, home=r.home_team,
+                away=r.away_team, book=r.book, spread_line=r.spread_line, total_line=r.total_line,
+                home_ml=r.home_moneyline, away_ml=r.away_moneyline, draw_ml=r.draw_moneyline,
+                home_spread_odds=r.home_spread_odds, away_spread_odds=r.away_spread_odds,
+                over_odds=r.over_odds, under_odds=r.under_odds, pred_margin=r.pred_margin, pred_total=r.pred_total,
+                p_home_cover=pr.get(("spread", "home"), (None,))[0], p_over=pr.get(("total", "over"), (None,))[0],
+                p_home_win=pr.get(("moneyline", "home"), (None,))[0], p_draw=pr.get(("moneyline", "draw"), (None,))[0],
+                features={c: getattr(r, c) for c in feats},
+                bets=[dict(market=b.market, bet=b.bet, side=b.side, p=b.p, dec=b.dec, ev=b.ev,
+                           stake_pct=100 * m.kelly_stake(b.p, b.dec, 1.0),
+                           pick=bool(m.MIN_EV < b.ev <= sp.MAX_EV and b.market in picks)) for b in gb.itertuples()]))
+    settings = dict(min_ev=m.MIN_EV, max_ev=sp.MAX_EV, kelly=m.KELLY_FRACTION, max_stake=m.MAX_STAKE, pick_markets=picks)
+    write(f"{lg}.json", dict(generated=NOW, settings=settings, why=sp.SPORTS[lg]["why"], games=games))
+    return dict(why=sp.SPORTS[lg]["why"], dist=sp.SPORTS[lg]["dist"], pick_markets=picks, markets=st.get("markets", {}),
+                seasons=[int(played.season.min()), int(played.season.max())], games=len(played),
+                **{k: st.get(k) for k in ("brier_model", "brier_market", "margin_model", "margin_market",
+                                          "total_model", "total_market")})
+
+
 def espn_snapshots():
     for key, path in LEAGUES.items():
         url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard"
@@ -99,5 +148,14 @@ if __name__ == "__main__":
     feats = m.build_features(pd.read_csv(m.CSV))
     write("backtest.json", backtest_bets(feats))
     write("nfl.json", nfl_games(feats))
+    summary = {"nfl": dict(why="Totals: weather (wind, cold, dome) and scoring form; spreads and moneylines lost in the backtest.",
+                           dist="normal", pick_markets=sorted(m.PICK_MARKETS))}
+    for lg in sp.SPORTS:
+        if Path(f"history/{lg}.csv").exists():
+            try:
+                summary[lg] = sport_export(lg)
+            except Exception as e:  # one league's bad data must not block the deploy; the site shows market view
+                print(f"{lg}: {e!r}")
+    write("models.json", dict(generated=NOW, leagues=summary))
     espn_snapshots()
     print("site data written")
