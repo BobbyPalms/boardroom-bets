@@ -90,4 +90,6 @@ bad = sp.drop_bad_prices(pd.DataFrame(dict(home_moneyline=[120.0, -150.0], away_
     home_spread_odds=[-110.0] * 2, away_spread_odds=[-110.0] * 2, spread_line=[1.5] * 2,
     over_odds=[-110.0] * 2, under_odds=[-110.0] * 2, total_line=[6.5] * 2)), "nhl")
 assert bad.home_moneyline.isna().tolist() == [True, False]   # +120/+130 implies negative vig: not a real market
+mk = {"markets": {"moneyline": dict(bets=900, roi=-0.05), "spread": dict(bets=300, roi=0.01), "total": dict(bets=50, roi=0.2)}}
+assert sp.trial_markets(mk) == ["spread"]                    # best ROI among markets with 200+ bets
 print("sports checks passed")

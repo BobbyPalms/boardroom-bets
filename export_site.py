@@ -98,6 +98,8 @@ def sport_export(lg):
     bets, comp = sp.walk_forward(f, lg, min_ev=0.0)
     st = sp.summary(bets, comp)
     picks = sp.pick_markets(st)
+    trial = not picks
+    picks = picks or sp.trial_markets(st)
     cols = ["season", "gameday", "game_id", "market", "bet", "p", "dec", "ev", "profit"]
     write(f"backtest_{lg}.json", dict(generated=NOW, mae={k: st.get(k) for k in (
         "margin_model", "margin_market", "total_model", "total_market", "brier_model", "brier_market")},
@@ -127,9 +129,11 @@ def sport_export(lg):
                 bets=[dict(market=b.market, bet=b.bet, side=b.side, p=b.p, dec=b.dec, ev=b.ev,
                            stake_pct=100 * m.kelly_stake(b.p, b.dec, 1.0),
                            pick=bool(m.MIN_EV < b.ev <= sp.MAX_EV and b.market in picks)) for b in gb.itertuples()]))
-    settings = dict(min_ev=m.MIN_EV, max_ev=sp.MAX_EV, kelly=m.KELLY_FRACTION, max_stake=m.MAX_STAKE, pick_markets=picks)
+    settings = dict(min_ev=m.MIN_EV, max_ev=sp.MAX_EV, kelly=m.KELLY_FRACTION, max_stake=m.MAX_STAKE, pick_markets=picks,
+                    trial=trial)
     write(f"{lg}.json", dict(generated=NOW, settings=settings, why=sp.SPORTS[lg]["why"], games=games))
-    return dict(why=sp.SPORTS[lg]["why"], dist=sp.SPORTS[lg]["dist"], pick_markets=picks, markets=st.get("markets", {}),
+    return dict(why=sp.SPORTS[lg]["why"], dist=sp.SPORTS[lg]["dist"], pick_markets=picks, trial=trial,
+                markets=st.get("markets", {}),
                 seasons=[int(played.season.min()), int(played.season.max())], games=len(played),
                 **{k: st.get(k) for k in ("brier_model", "brier_market", "margin_model", "margin_market",
                                           "total_model", "total_market")})
