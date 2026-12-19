@@ -55,6 +55,10 @@ for i in range(400):
                      draw_moneyline=240, spread_line=0.5, home_spread_odds=-110, away_spread_odds=-110,
                      total_line=2.5, over_odds=-110, under_odds=-110))
 syn = pd.DataFrame(rows)
+where = {"A": (40.71, -74.01, "America/New_York", "NY"), "B": (34.05, -118.24, "America/Los_Angeles", "CA"),
+         "C": (39.74, -104.98, "America/Denver", "CO"), "D": (41.88, -87.63, "America/Chicago", "IL")}
+syn["lat"], syn["lon"], syn["tz"], syn["venue_state"] = zip(*syn.home_id.map(where))
+syn["place"] = syn.home_id
 cols = ["elo_diff", "off_h", "def_h", "off_a", "def_a", "rest_h", "sp_ra_h", "park_runs"]
 for lg in ("epl", "nhl", "mlb", "nba"):
     a = sp.build_features(syn, lg)
@@ -73,6 +77,11 @@ for lg in ("epl", "nhl", "mlb", "nba"):
     assert abs(sum(ml) - 1) < 1e-6, f"{lg}: moneyline probabilities must sum to 1"
     if ("total", "over") in pr:
         assert abs(pr[("total", "over")][0] + pr[("total", "under")][0] + pr[("total", "over")][1] - 1) < 1e-6
+g = sp.build_features(syn, "nba")
+trip = g[(g.home_id == "A") & (g.away_id == "B")]            # LA team's games in New York
+assert (trip.away_tz_shift == 3).all() and (trip.home_tz_shift == 0).all()
+assert trip.away_travel_km.between(3900, 3970).any()          # straight from LA: ~3,940 km
+assert (g.altitude == (g.home_id == "C")).all()              # Denver is the only mile-high venue
 assert sp.grade(pd.Series(dict(market="moneyline", side="home", result=0, dec=2.0, three_way=True))) == -1  # soccer draw
 assert abs(sp.grade(pd.Series(dict(market="moneyline", side="draw", result=0, dec=3.4))) - 2.4) < 1e-9
 assert sp.grade(pd.Series(dict(market="moneyline", side="home", result=0, dec=2.0))) == 0                   # 2-way tie push

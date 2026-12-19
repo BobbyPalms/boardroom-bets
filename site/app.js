@@ -23,10 +23,12 @@ const FEATURE_LABELS = {
   dome: 'Dome / closed roof', div_game: 'Division game',
   away_travel_km: 'Away travel distance (km)', home_travel_km: 'Home travel distance (km)',
   away_tz_shift: 'Away time-zone shift (hours)', home_tz_shift: 'Home time-zone shift (hours)',
-  away_body_clock: 'Away body-clock disadvantage', home_body_clock: 'Home body-clock disadvantage', altitude: 'Altitude',
+  away_body_clock: 'Away body-clock disadvantage', home_body_clock: 'Home body-clock disadvantage',
+  altitude: 'High altitude (over 1,000 m)', conf_game: 'Conference game',
+  home_sp_name: 'Home starter (pitcher / goalie)', away_sp_name: 'Away starter (pitcher / goalie)',
 };
 const YES_NO = new Set(['cold', 'dome', 'div_game', 'away_body_clock', 'home_body_clock', 'b2b_h', 'b2b_a',
-  'three_in_four_h', 'three_in_four_a', 'neutral']);
+  'three_in_four_h', 'three_in_four_a', 'neutral', 'conf_game', 'altitude']);
 
 // ---------- tiny DOM helpers (textContent only, so ESPN text is never parsed as HTML) ----------
 const maker = ns => (tag, props = {}, ...kids) => {
@@ -181,7 +183,7 @@ async function viewGame(league, id, stale) {
   if (g) main.append(h('p', { class: mdl?.settings?.pick_markets?.length ? 'mute' : 'warn' },
     mdl?.settings?.pick_markets?.length ? `Official picks for this sport: ${mdl.settings.pick_markets.join(', ')} (other markets show model numbers only).`
       : 'No official picks for this sport: no market beat the closing line in the backtest. Model numbers are for research.'),
-    h('h2', {}, 'Model features'), featureTable(g.features));
+    h('h2', {}, 'Model features'), featureTable(g.features, league));
   else main.append(h('p', { class: 'warn' }, mdl ? 'The model has no line for this game yet: market-implied view only.'
     : 'No model data for this sport yet: market-implied view only.'));
 }
@@ -222,10 +224,12 @@ function marketTable(e, league, g) {
     }))));
 }
 
-function featureTable(f = {}) {
-  const fmt = (k, v) => (v == null ? '–' : YES_NO.has(k) ? (v ? 'Yes' : 'No') : Number.isInteger(v) ? v : (+v).toFixed(2));
+function featureTable(f = {}, league) {
+  const fmt = (k, v) => (v == null ? '–' : typeof v === 'string' ? v : YES_NO.has(k) ? (v ? 'Yes' : 'No') : Number.isInteger(v) ? v : (+v).toFixed(2));
+  const starter = league === 'nhl' ? 'starting goalie' : 'starting pitcher';
+  const label = k => (FEATURE_LABELS[k] ?? k).replace('starter (pitcher / goalie)', starter);
   return h('div', { class: 'scroll' }, h('table', {}, h('tbody', {}, Object.entries(f).map(([k, v]) =>
-    h('tr', {}, h('td', {}, FEATURE_LABELS[k] ?? k), h('td', { class: 'num' }, fmt(k, v)))))));
+    h('tr', {}, h('td', {}, label(k)), h('td', { class: 'num' }, fmt(k, v)))))));
 }
 
 // ---------- Section 2: Lab ----------
