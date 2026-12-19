@@ -440,7 +440,7 @@ function norm(r) {
   const o = {};
   for (const k of FIELDS) {
     const v = r[k] ?? '';
-    o[k] = NUM.has(k) ? (v === '' || isNaN(+v) ? '' : +v) : String(v);
+    o[k] = NUM.has(k) ? (v === '' || isNaN(+v) ? '' : +v) : String(v).replace(/^'(?=[=+@\t\r-])/, ''); // undo export's formula guard
   }
   if (!['win', 'loss', 'push'].includes(o.result)) o.result = '';
   return o;
