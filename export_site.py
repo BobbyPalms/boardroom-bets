@@ -85,9 +85,11 @@ def nfl_games(f):
                                              pick_markets=sorted(m.PICK_MARKETS)), games=games)
 
 
-SPORT_FEATURES = ["elo_diff", "off_h", "def_h", "off_a", "def_a", "rest_h", "rest_a"]
+SPORT_FEATURES = ["elo_diff", "off_h", "def_h", "off_a", "def_a", "off_sum", "def_sum", "rest_h", "rest_a"]
 EXTRA_FEATURES = {"b2b": ["b2b_h", "b2b_a"], "three_in_four": ["three_in_four_h", "three_in_four_a"],
-                  "neutral": ["neutral"], "sp": ["sp_ra_h", "sp_ra_a"], "park": ["park_runs"]}
+                  "neutral": ["neutral"], "sp": ["home_sp_name", "sp_ra_h", "away_sp_name", "sp_ra_a"],
+                  "park": ["park_runs"], "conf": ["conf_game"],
+                  "geo": ["away_travel_km", "home_travel_km", "away_tz_shift", "home_tz_shift", "altitude"]}
 
 
 def sport_export(lg):
@@ -103,7 +105,8 @@ def sport_export(lg):
     played = f[f.result.notna()]
     soon = str((pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=1)).date())
     up = f[f.result.isna() & f.home_moneyline.notna() & (f.gameday >= soon)]  # skips postponed games
-    feats = SPORT_FEATURES + [c for e in sp.SPORTS[lg]["extra"] for c in EXTRA_FEATURES[e]]
+    c = sp.SPORTS[lg]
+    feats = SPORT_FEATURES + [f for e in c["extra"] + c.get("show", []) for f in EXTRA_FEATURES[e]]
     games = []
     if not up.empty:
         mdl = sp.fit(played, lg)

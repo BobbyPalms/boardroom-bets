@@ -9,13 +9,16 @@ Odds math, staking and the EV bar are shared with model.py so every sport is jud
 """
 import sys
 from collections import defaultdict
+from functools import cache
 from math import lgamma
 
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
 
-from model import KELLY_FRACTION, MAX_STAKE, MIN_EV, american_to_decimal, devig, kelly_stake, norm_cdf
+from fetch_history import PLACES, place_key
+from model import (KELLY_FRACTION, MAX_STAKE, MIN_EV, american_to_decimal, devig, haversine_km, kelly_stake,
+                   norm_cdf, utc_offset)
 
 MAX_EV = 0.15      # NFL backtest: bets rated 20%+ EV lost heavily (model overconfidence), so cap official picks
 MIN_PICK_BETS = 200
@@ -27,27 +30,31 @@ MIN_PICK_BETS = 200
 #  anchor = which market line the model leans on: a real points spread, or the moneyline when the
 #           spread is a fixed puck/run line or a soccer handicap
 #  extra = the sport's own factors on top of Elo + scoring form + rest
+#  show  = factors shown on the matchup page only: tested in the backtest, they did not make the model more
+#          accurate (travel/time zone/altitude: no league; conference game: only NCAAB kept it)
 SPORTS = {
-    "nba":   dict(dist="normal", k=20, hfa=100, carry=0.75, alpha=0.08, anchor="spread", extra=["b2b", "three_in_four"],
+    "nba":   dict(dist="normal", k=20, hfa=100, carry=0.75, alpha=0.08, anchor="spread", extra=["b2b", "three_in_four"], show=["geo"],
                   why="Schedule fatigue: back-to-backs and 3 games in 4 nights, plus rest days."),
-    "wnba":  dict(dist="normal", k=20, hfa=90, carry=0.7, alpha=0.12, anchor="spread", extra=["b2b"],
+    "wnba":  dict(dist="normal", k=20, hfa=90, carry=0.7, alpha=0.12, anchor="spread", extra=["b2b"], show=["geo"],
                   why="Short season with tight travel: back-to-backs and rest days."),
-    "ncaab": dict(dist="normal", k=25, hfa=110, carry=0.5, alpha=0.12, anchor="spread", extra=["neutral"],
+    "ncaab": dict(dist="normal", k=25, hfa=110, carry=0.5, alpha=0.12, anchor="spread", extra=["neutral", "conf"], show=["geo"],
                   why="Home court is huge and neutral sites remove it; rosters turn over, so ratings reset hard each season."),
-    "ncaaf": dict(dist="normal", k=25, hfa=60, carry=0.5, alpha=0.2, anchor="spread", extra=["neutral"],
+    "ncaaf": dict(dist="normal", k=25, hfa=60, carry=0.5, alpha=0.2, anchor="spread", extra=["neutral"], show=["conf", "geo"],
                   why="Talent gaps, home field, bye weeks (rest) and neutral-site bowls; ratings reset hard each season."),
-    "nhl":   dict(dist="poisson", k=10, hfa=40, carry=0.7, alpha=0.06, anchor="ml", extra=["b2b", "sp"],
+    "nhl":   dict(dist="poisson", k=10, hfa=40, carry=0.7, alpha=0.06, anchor="ml", extra=["b2b", "sp"], show=["geo"],
                   why="The starting goalie (goals allowed in his starts) and back-to-backs; low scoring, so goals are counted (Poisson)."),
-    "mlb":   dict(dist="normal", k=4, hfa=24, carry=0.67, alpha=0.03, anchor="ml", extra=["sp", "park"],
+    "mlb":   dict(dist="normal", k=4, hfa=24, carry=0.67, alpha=0.03, anchor="ml", extra=["sp", "park"], show=["geo"],
                   why="The starting pitcher and the ballpark drive runs; the team rating moves slowly over 162 games."),
     "epl":   dict(dist="poisson", k=20, hfa=60, carry=0.8, alpha=0.1, anchor="ml", extra=[],
                   why="Goals are counted (Poisson), so draws and 3-way prices are priced directly."),
-    "mls":   dict(dist="poisson", k=20, hfa=80, carry=0.7, alpha=0.1, anchor="ml", extra=[],
+    "mls":   dict(dist="poisson", k=20, hfa=80, carry=0.7, alpha=0.1, anchor="ml", extra=[], show=["geo"],
                   why="Goals are counted (Poisson); home edge is larger than in Europe (travel, altitude, turf)."),
-    "ucl":   dict(dist="poisson", k=20, hfa=60, carry=0.85, alpha=0.15, anchor="ml", extra=["neutral"],
+    "ucl":   dict(dist="poisson", k=20, hfa=60, carry=0.85, alpha=0.15, anchor="ml", extra=["neutral"], show=["geo"],
                   why="Goals are counted (Poisson); clubs from different leagues meet, so the Elo rating carries over seasons."),
 }
 SOCCER = {"epl", "mls", "ucl"}
+HIGH_STATES = {"CO", "Colorado", "UT", "Utah", "WY", "Wyoming", "NM", "New Mexico"}  # nearly all venues there sit above 1,000 m
+HIGH_CITIES = {"El Paso", "Reno", "Flagstaff", "Bozeman", "Mexico City", "Ciudad de México", "Toluca", "Bogotá", "Quito"}
 
 
 def logit(p):
@@ -60,6 +67,11 @@ def dec_or_nan(a):
 
 
 # ---------- features (one chronological pass, pre-game values only) ----------
+@cache
+def offset(tz, day):
+    return utc_offset(tz, day)
+
+
 def build_features(df, league):
     c = SPORTS[league]
     df = df.sort_values(["start", "game_id"]).reset_index(drop=True)
@@ -72,6 +84,11 @@ def build_features(df, league):
     sp = defaultdict(lambda: mean)                 # MLB pitcher / NHL goalie: allowed in his starts
     park = defaultdict(lambda: 2 * mean)           # MLB: total runs at a venue
     last, recent, season_of = {}, defaultdict(list), {}
+    # Travel: home base = the team's usual home venue that season; trips are measured venue to venue
+    home = df[(df.neutral == 0) & df.lat.notna()]
+    base = home.groupby(["home_id", "season"]).place.agg(lambda x: x.mode().iloc[0]).to_dict()
+    loc = df.dropna(subset=["lat"]).drop_duplicates("place").set_index("place")[["lat", "lon", "tz"]].T.to_dict("list")
+    prev = {}
     rows = []
     for g in df.itertuples():
         h, a, day = g.home_id, g.away_id, pd.Timestamp(g.gameday)
@@ -82,6 +99,16 @@ def build_features(df, league):
                 season_of[t] = g.season
                 last.pop(t, None)
                 recent[t] = []
+                prev[t] = loc.get(base.get((t, g.season)))
+        here = loc.get(g.place) if isinstance(g.place, str) else None
+        geo = {}
+        for t, s in ((h, "home"), (a, "away")):
+            b, p = loc.get(base.get((t, g.season))), prev.get(t)
+            geo[f"{s}_travel_km"] = haversine_km(p[0], p[1], here[0], here[1]) if here and p else np.nan
+            geo[f"{s}_tz_shift"] = (offset(here[2], g.gameday) - offset(b[2], g.gameday) + 12) % 24 - 12 \
+                if here and b else np.nan
+            if here:
+                prev[t] = here
         rest = {t: min((day - last[t]).days, 7) if t in last else 7 for t in (h, a)}
         n4 = {t: sum((day - d).days < 4 for d in recent[t]) for t in (h, a)}  # games in the previous 3 days
         hfa = 0 if g.neutral else c["hfa"]
@@ -90,7 +117,7 @@ def build_features(df, league):
                          three_in_four_h=int(n4[h] >= 2), three_in_four_a=int(n4[a] >= 2),
                          sp_ra_h=sp[g.home_sp] if pd.notna(g.home_sp) else mean,
                          sp_ra_a=sp[g.away_sp] if pd.notna(g.away_sp) else mean,
-                         park_runs=park[g.venue_id] if pd.notna(g.venue_id) else 2 * mean))
+                         park_runs=park[g.venue_id] if pd.notna(g.venue_id) else 2 * mean, **geo))
         for t in (h, a):
             last[t] = day
             recent[t] = [d for d in recent[t] if (day - d).days < 3] + [day]
@@ -117,6 +144,10 @@ def build_features(df, league):
     f["b2b_diff"], f["b2b_sum"] = f.b2b_h - f.b2b_a, f.b2b_h + f.b2b_a
     f["three_in_four_diff"] = f.three_in_four_h - f.three_in_four_a
     f["sp_diff"], f["sp_sum"] = f.sp_ra_a - f.sp_ra_h, f.sp_ra_h + f.sp_ra_a
+    # shortcut: altitude = venue in a mile-high state or city (geonames has no elevation); add cities as needed
+    f["altitude"] = (f.venue_state.isin(HIGH_STATES) | f.place.str.split("|").str[0].isin(HIGH_CITIES)).astype(int)
+    f["travel_diff"] = (f.away_travel_km.fillna(0) - f.home_travel_km.fillna(0)) / 1000
+    f["tz_diff"] = f.away_tz_shift.abs().fillna(0) - f.home_tz_shift.abs().fillna(0)
     # Market anchor: no-vig home win chance as log-odds (3-way in soccer: home vs away, draw left out)
     hd, ad = f.home_moneyline.map(dec_or_nan), f.away_moneyline.map(dec_or_nan)
     if league in SOCCER:
@@ -145,6 +176,10 @@ def columns(league):
         sx += ["sp_diff"]; tx += ["sp_sum"]
     if "park" in ex:
         tx += ["park_runs"]
+    if "geo" in ex:
+        sx += ["travel_diff", "tz_diff", "altitude"]
+    if "conf" in ex:
+        sx += ["conf_game"]
     return sx, tx
 
 
@@ -305,6 +340,18 @@ def drop_bad_prices(df, league):
 def load(league):
     df = pd.read_csv(f"history/{league}.csv", dtype={"game_id": str, "home_id": str, "away_id": str,
                                                      "home_sp": str, "away_sp": str, "venue_id": str})
+    for col in ("venue_city", "venue_state", "venue_country", "home_sp_name", "away_sp_name"):
+        if col not in df:
+            df[col] = None
+    df["conf_game"] = df.get("conf_game", 0)
+    # Game date on the US West Coast clock: ESPN's UTC date puts 7pm ET tip-offs on the next day,
+    # which made every team look like it was on a back-to-back. Pacific midnight = 08:00 UTC.
+    df["gameday"] = pd.to_datetime(df.start, utc=True).dt.tz_convert("America/Los_Angeles").dt.strftime("%Y-%m-%d")
+    df["place"] = ["|".join(place_key(*k)) for k in zip(df.venue_city, df.venue_state, df.venue_country)]
+    pl = pd.read_csv(PLACES, keep_default_na=False) if PLACES.exists() else pd.DataFrame(columns=["city", "state", "country", "lat", "lon", "tz"])
+    pl["place"] = pl.city + "|" + pl.state + "|" + pl.country
+    df = df.merge(pl[["place", "lat", "lon", "tz"]].replace("", np.nan), on="place", how="left")
+    df[["lat", "lon"]] = df[["lat", "lon"]].astype(float)
     return build_features(drop_bad_prices(df, league), league)
 
 

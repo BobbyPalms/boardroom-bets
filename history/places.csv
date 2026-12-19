@@ -1,0 +1,926 @@
+city,state,country,lat,lon,tz
+,,,22.55213,113.88288,Asia/Shanghai
+Abilene,TX,,32.44874,-99.73314,America/Chicago
+Abilene,TX,USA,32.44874,-99.73314,America/Chicago
+Akron,OH,,41.08144,-81.51901,America/New_York
+Akron,OH,USA,41.08144,-81.51901,America/New_York
+Albany,NY,,42.65258,-73.75623,America/New_York
+Albany,NY,USA,42.65258,-73.75623,America/New_York
+Albuquerque,NM,,35.08449,-106.65114,America/Denver
+Albuquerque,NM,USA,35.08449,-106.65114,America/Denver
+Alexandria,LA,,31.31129,-92.44514,America/Chicago
+Allentown,PA,,40.60843,-75.49018,America/New_York
+Ames,IA,,42.03471,-93.61994,America/Chicago
+Ames,IA,USA,42.03471,-93.61994,America/Chicago
+Amherst,MA,,42.36723,-72.51852,America/New_York
+Amherst,MA,USA,42.36723,-72.51852,America/New_York
+Anaheim,CA,,33.83529,-117.9145,America/Los_Angeles
+Anaheim,CA,USA,33.83529,-117.9145,America/Los_Angeles
+Anaheim,California,,33.83529,-117.9145,America/Los_Angeles
+Anchorage,AK,,61.21806,-149.90028,America/Anchorage
+Angola,IN,,39.76838,-86.15804,America/Indiana/Indianapolis
+Ann Arbor,MI,,42.27756,-83.74088,America/Detroit
+Ann Arbor,MI,USA,42.27756,-83.74088,America/Detroit
+Annapolis,MD,,38.97859,-76.49184,America/New_York
+Annapolis,MD,USA,38.97859,-76.49184,America/New_York
+Arlington,TX,,32.73569,-97.10807,America/Chicago
+Arlington,TX,USA,32.73569,-97.10807,America/Chicago
+Arlington,Texas,,32.73569,-97.10807,America/Chicago
+Asheville,NC,,35.60095,-82.55402,America/New_York
+Ashwaubenon,WI,,44.48221,-88.0701,America/Chicago
+Athens,GA,,33.96095,-83.37794,America/New_York
+Athens,GA,USA,33.96095,-83.37794,America/New_York
+Athens,OH,,39.32924,-82.10126,America/New_York
+Athens,OH,USA,39.32924,-82.10126,America/New_York
+Atlanta,GA,,33.749,-84.38798,America/New_York
+Atlanta,GA,USA,33.749,-84.38798,America/New_York
+Atlanta,Georgia,,33.749,-84.38798,America/New_York
+Atlantic City,NJ,,39.36415,-74.42306,America/New_York
+Auburn,AL,,32.60986,-85.48078,America/Chicago
+Auburn,AL,USA,32.60986,-85.48078,America/Chicago
+Austin,TX,,30.26715,-97.74306,America/Chicago
+Austin,TX,USA,30.26715,-97.74306,America/Chicago
+Bakersfield,CA,,35.37329,-119.01871,America/Los_Angeles
+Baltimore,MD,,39.29038,-76.61219,America/New_York
+Baltimore,MD,USA,39.29038,-76.61219,America/New_York
+Baltimore,Maryland,,39.29038,-76.61219,America/New_York
+Bangor,ME,,44.79884,-68.77265,America/New_York
+Baton Rouge,LA,,30.44332,-91.18747,America/Chicago
+Baton Rouge,LA,USA,30.44332,-91.18747,America/Chicago
+Bayamon,,Puerto Rico,18.39856,-66.15572,America/Puerto_Rico
+Bayamon,Puerto Rico,,18.39856,-66.15572,America/Puerto_Rico
+Beaumont,TX,,30.08605,-94.10185,America/Chicago
+Beaumont,TX,USA,30.08605,-94.10185,America/Chicago
+Belfast,Northern Ireland,,54.59682,-5.92541,Europe/London
+Berea,KY,,38.25424,-85.75941,America/Kentucky/Louisville
+Berkeley,CA,,37.87159,-122.27275,America/Los_Angeles
+Berkeley,CA,USA,37.87159,-122.27275,America/Los_Angeles
+Berlin,,,52.52437,13.41053,Europe/Berlin
+Bethlehem,PA,,40.62593,-75.37046,America/New_York
+Biloxi,MS,,30.39603,-88.88531,America/Chicago
+Bimini,Bahamas,,,,
+Binghamton,NY,,42.09869,-75.91797,America/New_York
+Birmingham,AL,,33.52066,-86.80249,America/Chicago
+Birmingham,AL,USA,33.52066,-86.80249,America/Chicago
+Birmingham,Alabama,,33.52066,-86.80249,America/Chicago
+Blacksburg,VA,,37.22957,-80.41394,America/New_York
+Blacksburg,VA,USA,37.22957,-80.41394,America/New_York
+Bloomington,IN,,39.16533,-86.52639,America/Indiana/Indianapolis
+Bloomington,IN,USA,39.16533,-86.52639,America/Indiana/Indianapolis
+Boca Raton,FL,,26.35869,-80.0831,America/New_York
+Boca Raton,FL,USA,26.35869,-80.0831,America/New_York
+Boiling Springs,NC,,35.22709,-80.84313,America/New_York
+Boiling Springs,NC,USA,35.22709,-80.84313,America/New_York
+Boise,ID,,43.6135,-116.20345,America/Boise
+Boise,ID,USA,43.6135,-116.20345,America/Boise
+Boone,NC,,36.21679,-81.67455,America/New_York
+Boone,NC,USA,36.21679,-81.67455,America/New_York
+Bossier City,LA,,32.51599,-93.73212,America/Chicago
+Boston,MA,,42.35843,-71.05977,America/New_York
+Boston,MA,USA,42.35843,-71.05977,America/New_York
+Boston,Massachusetts,,42.35843,-71.05977,America/New_York
+Boulder,CO,,40.01499,-105.27055,America/Denver
+Boulder,CO,USA,40.01499,-105.27055,America/Denver
+Bowling Green,KY,,36.99032,-86.4436,America/Chicago
+Bowling Green,KY,USA,36.99032,-86.4436,America/Chicago
+Bowling Green,OH,,41.37477,-83.65132,America/New_York
+Bowling Green,OH,USA,41.37477,-83.65132,America/New_York
+Bozeman,MT,,45.67965,-111.03856,America/Denver
+Bozeman,MT,USA,45.67965,-111.03856,America/Denver
+Bradenton,FL,,27.49893,-82.57482,America/New_York
+Bridgeport,CT,,41.17923,-73.18945,America/New_York
+Bristol,Tennessee,,36.59511,-82.18874,America/New_York
+Bronx,NY,,40.84985,-73.86641,America/New_York
+Bronx,NY,USA,40.84985,-73.86641,America/New_York
+Bronx,New York,,40.84985,-73.86641,America/New_York
+Brookings,SD,,44.31136,-96.79839,America/Chicago
+Brookings,SD,USA,44.31136,-96.79839,America/Chicago
+Brooklyn,NY,,40.6501,-73.94958,America/New_York
+Brooklyn,NY,USA,40.6501,-73.94958,America/New_York
+Buffalo,NY,,42.88645,-78.87837,America/New_York
+Buffalo,NY,USA,42.88645,-78.87837,America/New_York
+Buffalo,New York,,42.88645,-78.87837,America/New_York
+Buies Creek,NC,,35.22709,-80.84313,America/New_York
+Buies Creek,NC,USA,35.22709,-80.84313,America/New_York
+Burlington,VT,,44.47588,-73.21207,America/New_York
+Calgary,AB,Canada,51.05011,-114.08529,America/Edmonton
+Cambridge,MA,,42.3751,-71.10561,America/New_York
+Cancun,Mexico,,43.88,125.32278,Asia/Shanghai
+Canton,IL,,41.85003,-87.65005,America/Chicago
+Cape Girardeau,MO,,37.30588,-89.51815,America/Chicago
+Cape Girardeau,MO,USA,37.30588,-89.51815,America/Chicago
+Carbondale,IL,,37.72727,-89.21675,America/Chicago
+Carbondale,IL,USA,37.72727,-89.21675,America/Chicago
+Carrollton,GA,,33.58011,-85.07661,America/New_York
+Carson,CA,USA,33.83141,-118.28202,America/Los_Angeles
+Cedar City,UT,,37.67748,-113.06189,America/Denver
+Cedar City,UT,USA,37.67748,-113.06189,America/Denver
+Cedar Falls,IA,,42.52776,-92.44547,America/Chicago
+Cedar Falls,IA,USA,42.52776,-92.44547,America/Chicago
+Champaign,IL,,40.11642,-88.24338,America/Chicago
+Champaign,IL,USA,40.11642,-88.24338,America/Chicago
+Chapel Hill,NC,,35.9132,-79.05584,America/New_York
+Chapel Hill,NC,USA,35.9132,-79.05584,America/New_York
+Charleston,IL,,41.91419,-88.30869,America/Chicago
+Charleston,IL,USA,41.91419,-88.30869,America/Chicago
+Charleston,SC,,32.77632,-79.93275,America/New_York
+Charleston,SC,USA,32.77632,-79.93275,America/New_York
+Charleston,WV,,38.34982,-81.63262,America/New_York
+Charlotte,NC,,35.22709,-80.84313,America/New_York
+Charlotte,NC,USA,35.22709,-80.84313,America/New_York
+Charlotte Amalie,Virgin Islands,,18.3419,-64.9307,America/St_Thomas
+Charlottesville,VA,,38.02931,-78.47668,America/New_York
+Charlottesville,VA,USA,38.02931,-78.47668,America/New_York
+Chattanooga,TN,,35.04563,-85.30968,America/New_York
+Chattanooga,TN,USA,35.04563,-85.30968,America/New_York
+Cheney,WA,,47.60621,-122.33207,America/Los_Angeles
+Cheney,WA,USA,47.60621,-122.33207,America/Los_Angeles
+Chestnut Hill,MA,,42.33065,-71.16616,America/New_York
+Chestnut Hill,MA,USA,42.33065,-71.16616,America/New_York
+Chicago,IL,,41.85003,-87.65005,America/Chicago
+Chicago,IL,USA,41.85003,-87.65005,America/Chicago
+Chicago,Illinois,,41.85003,-87.65005,America/Chicago
+Cincinnati,OH,,39.12711,-84.51439,America/New_York
+Cincinnati,OH,USA,39.12711,-84.51439,America/New_York
+Cincinnati,Ohio,,39.12711,-84.51439,America/New_York
+Clarksville,TN,,36.52977,-87.35945,America/Chicago
+Clarksville,TN,USA,36.52977,-87.35945,America/Chicago
+Clemson,SC,,34.68344,-82.83737,America/New_York
+Clemson,SC,USA,34.68344,-82.83737,America/New_York
+Cleveland,OH,,41.4995,-81.69541,America/New_York
+Cleveland,Ohio,,41.4995,-81.69541,America/New_York
+Clinton,SC,,34.00071,-81.03481,America/New_York
+Clinton,SC,USA,34.00071,-81.03481,America/New_York
+College Park,GA,,33.749,-84.38798,America/New_York
+College Park,MD,,38.98067,-76.93692,America/New_York
+College Park,MD,USA,38.98067,-76.93692,America/New_York
+College Station,TX,,30.62798,-96.33441,America/Chicago
+College Station,TX,USA,30.62798,-96.33441,America/Chicago
+Colorado Springs,CO,,38.83388,-104.82136,America/Denver
+Columbia,MO,,38.95171,-92.33407,America/Chicago
+Columbia,MO,USA,38.95171,-92.33407,America/Chicago
+Columbia,SC,,34.00071,-81.03481,America/New_York
+Columbia,SC,USA,34.00071,-81.03481,America/New_York
+Columbus,OH,,39.96118,-82.99879,America/New_York
+Columbus,OH,USA,39.96118,-82.99879,America/New_York
+Commerce,TX,,29.76328,-95.36327,America/Chicago
+Conway,AR,,35.0887,-92.4421,America/Chicago
+Conway,AR,USA,35.0887,-92.4421,America/Chicago
+Conway,SC,,33.836,-79.04781,America/New_York
+Conway,SC,USA,33.836,-79.04781,America/New_York
+Cookeville,TN,,36.16284,-85.50164,America/Chicago
+Cookeville,TN,USA,36.16284,-85.50164,America/Chicago
+Coral Gables,FL,,25.72149,-80.26838,America/New_York
+Corpus Christi,TX,,27.80058,-97.39638,America/Chicago
+Corvallis,OR,,44.56457,-123.26204,America/Los_Angeles
+Corvallis,OR,USA,44.56457,-123.26204,America/Los_Angeles
+Cullowhee,NC,,35.22709,-80.84313,America/New_York
+Dallas,PA,,39.95238,-75.16362,America/New_York
+Dallas,TX,,32.78306,-96.80667,America/Chicago
+Dallas,TX,USA,32.78306,-96.80667,America/Chicago
+Davidson,NC,,35.22709,-80.84313,America/New_York
+Davis,CA,,38.54491,-121.74052,America/Los_Angeles
+Davis,CA,USA,38.54491,-121.74052,America/Los_Angeles
+Dayton,OH,,39.75895,-84.19161,America/New_York
+Daytona Beach,FL,,29.21081,-81.02283,America/New_York
+DeLand,FL,,29.02832,-81.30312,America/New_York
+Dekalb,IL,,41.92947,-88.75036,America/Chicago
+Dekalb,IL,USA,41.92947,-88.75036,America/Chicago
+Denton,TX,,33.21484,-97.13307,America/Chicago
+Denton,TX,USA,33.21484,-97.13307,America/Chicago
+Denver,CO,,39.73915,-104.9847,America/Denver
+Denver,CO,USA,39.73915,-104.9847,America/Denver
+Denver,Colorado,,39.73915,-104.9847,America/Denver
+Des Moines,IA,,41.60054,-93.60911,America/Chicago
+Destin,FL,,30.33218,-81.65565,America/New_York
+Detroit,MI,,42.33143,-83.04575,America/Detroit
+Detroit,MI,USA,42.33143,-83.04575,America/Detroit
+Detroit,Michigan,,42.33143,-83.04575,America/Detroit
+Dover,DE,,39.15817,-75.52437,America/New_York
+Dover,DE,USA,39.15817,-75.52437,America/New_York
+Dublin,,Ireland,53.33306,-6.24889,Europe/Dublin
+Dublin,Ireland,,53.33306,-6.24889,Europe/Dublin
+Dunedin,Florida,,28.0199,-82.77323,America/New_York
+Durham,NC,,35.99403,-78.89862,America/New_York
+Durham,NC,USA,35.99403,-78.89862,America/New_York
+Durham,NH,,42.99564,-71.45479,America/New_York
+Durham,NH,USA,42.99564,-71.45479,America/New_York
+Dyersville,Iowa,,41.60054,-93.60911,America/Chicago
+Düsseldorf,,Germany,51.22319,6.77927,Europe/Berlin
+East Hartford,CT,USA,41.78232,-72.61203,America/New_York
+East Lansing,MI,,42.73698,-84.48387,America/Detroit
+East Lansing,MI,USA,42.73698,-84.48387,America/Detroit
+East Rutherford,NJ,USA,40.73566,-74.17237,America/New_York
+Easton,PA,,40.68843,-75.22073,America/New_York
+Edinburg,TX,,26.30174,-98.16334,America/Chicago
+Edmonton,AB,Canada,53.55014,-113.46871,America/Edmonton
+Edwardsville,IL,,38.81144,-89.95316,America/Chicago
+El Paso,TX,,31.75872,-106.48693,America/Denver
+El Paso,TX,USA,31.75872,-106.48693,America/Denver
+Elmont,NY,,40.70094,-73.71291,America/New_York
+Elmont,NY,USA,40.70094,-73.71291,America/New_York
+Elon,NC,,35.22709,-80.84313,America/New_York
+Elon,NC,USA,35.22709,-80.84313,America/New_York
+Emmitsburg,MD,,39.29038,-76.61219,America/New_York
+Erie,PA,,42.12922,-80.08506,America/New_York
+Estero,FL,,26.43814,-81.80675,America/New_York
+Eugene,OR,,44.05207,-123.08675,America/Los_Angeles
+Eugene,OR,USA,44.05207,-123.08675,America/Los_Angeles
+Evanston,IL,,42.04114,-87.69006,America/Chicago
+Evanston,IL,USA,42.04114,-87.69006,America/Chicago
+Evansville,IN,,37.97476,-87.55585,America/Chicago
+Everett,WA,,47.97898,-122.20208,America/Los_Angeles
+Fairfax,VA,,38.84622,-77.30637,America/New_York
+Fairfield,CT,,41.14121,-73.26373,America/New_York
+Fargo,ND,,46.87719,-96.7898,America/Chicago
+Fargo,ND,USA,46.87719,-96.7898,America/Chicago
+Farmville,VA,,39.04372,-77.48749,America/New_York
+Fayetteville,AR,,36.06258,-94.15743,America/Chicago
+Fayetteville,AR,USA,36.06258,-94.15743,America/Chicago
+Flagstaff,AZ,,35.19807,-111.65127,America/Phoenix
+Flagstaff,AZ,USA,35.19807,-111.65127,America/Phoenix
+Florence,AL,,34.79981,-87.67725,America/Chicago
+Florence,AL,USA,34.79981,-87.67725,America/Chicago
+Fort Bliss,TX,,29.76328,-95.36327,America/Chicago
+Fort Campbell,KY,,38.25424,-85.75941,America/Kentucky/Louisville
+Fort Collins,CO,,40.58526,-105.08442,America/Denver
+Fort Collins,CO,USA,40.58526,-105.08442,America/Denver
+Fort Hood,TX,,29.76328,-95.36327,America/Chicago
+Fort Lauderdale,FL,,26.12231,-80.14338,America/New_York
+Fort Myers,FL,,26.62168,-81.84059,America/New_York
+Fort Wayne,IN,,41.1306,-85.12886,America/Indiana/Indianapolis
+Fort Worth,TX,,32.72541,-97.32085,America/Chicago
+Fort Worth,TX,USA,32.72541,-97.32085,America/Chicago
+Foxborough,MA,USA,42.35843,-71.05977,America/New_York
+Freeport,Bahamas,,40.6576,-73.58318,America/New_York
+Fresno,CA,,36.74773,-119.77237,America/Los_Angeles
+Fresno,CA,USA,36.74773,-119.77237,America/Los_Angeles
+Frisco,TX,,33.15067,-96.82361,America/Chicago
+Frisco,TX,USA,33.15067,-96.82361,America/Chicago
+Fullerton,CA,,33.87029,-117.92534,America/Los_Angeles
+Gainesville,FL,,29.65163,-82.32483,America/New_York
+Gainesville,FL,USA,29.65163,-82.32483,America/New_York
+George Town,Cayman Islands,,5.41123,100.33543,Asia/Kuala_Lumpur
+Georgetown,KY,,38.2098,-84.55883,America/New_York
+Glendale,AZ,,33.53865,-112.18599,America/Phoenix
+Glendale,AZ,USA,33.53865,-112.18599,America/Phoenix
+Glens Falls,NY,,40.71427,-74.00597,America/New_York
+Gothenburg,,Sweden,57.70716,11.96679,Europe/Stockholm
+Grambling,LA,,29.95465,-90.07507,America/Chicago
+Grand Forks,ND,,47.92526,-97.03285,America/Chicago
+Grand Forks,ND,USA,47.92526,-97.03285,America/Chicago
+Grand Rapids,MI,,42.96336,-85.66809,America/Detroit
+Greeley,CO,,40.42331,-104.70913,America/Denver
+Greeley,CO,USA,40.42331,-104.70913,America/Denver
+Green Bay,WI,,44.51916,-88.01983,America/Chicago
+Green Bay,WI,USA,44.51916,-88.01983,America/Chicago
+Greensboro,NC,,36.07264,-79.79198,America/New_York
+Greensboro,NC,USA,36.07264,-79.79198,America/New_York
+Greenville,NC,,35.61266,-77.36635,America/New_York
+Greenville,NC,USA,35.61266,-77.36635,America/New_York
+Greenville,SC,,34.85262,-82.39401,America/New_York
+Hackensack,NJ,,40.88593,-74.04347,America/New_York
+Hamden,CT,,41.39593,-72.89677,America/New_York
+Hamilton,NY,,40.71427,-74.00597,America/New_York
+Hamilton,NY,USA,40.71427,-74.00597,America/New_York
+Hamilton,ON,Canada,43.25011,-79.84963,America/Toronto
+Hammond,LA,,30.50463,-90.46293,America/Chicago
+Hammond,LA,USA,30.50463,-90.46293,America/Chicago
+Hampton,VA,,37.02987,-76.34522,America/New_York
+Hampton,VA,USA,37.02987,-76.34522,America/New_York
+Hanover,NH,,42.99564,-71.45479,America/New_York
+Harrisonburg,VA,,38.44957,-78.86892,America/New_York
+Harrisonburg,VA,USA,38.44957,-78.86892,America/New_York
+Hartford,CT,,41.76371,-72.68509,America/New_York
+Hattiesburg,MS,,31.32712,-89.29034,America/Chicago
+Hattiesburg,MS,USA,31.32712,-89.29034,America/Chicago
+Helsinki,,Finland,60.16952,24.93545,Europe/Helsinki
+Hempstead,NY,,40.70621,-73.61874,America/New_York
+Henderson,NV,,36.0397,-114.98194,America/Los_Angeles
+Hershey,PA,,39.95238,-75.16362,America/New_York
+Hickory,NC,,35.73319,-81.3412,America/New_York
+High Point,NC,,35.95569,-80.00532,America/New_York
+Highland Heights,KY,,38.25424,-85.75941,America/Kentucky/Louisville
+Hobbs,NM,,32.70261,-103.13604,America/Denver
+Hoffman Estates,IL,,42.04281,-88.0798,America/Chicago
+Homewood,AL,,33.47177,-86.80082,America/Chicago
+Honolulu,HI,,21.30694,-157.85833,Pacific/Honolulu
+Honolulu,HI,USA,21.30694,-157.85833,Pacific/Honolulu
+Hot Springs,AR,,34.5037,-93.05518,America/Chicago
+Houston,TX,,29.76328,-95.36327,America/Chicago
+Houston,TX,USA,29.76328,-95.36327,America/Chicago
+Houston,Texas,,29.76328,-95.36327,America/Chicago
+Huntington,WV,,38.41925,-82.44515,America/New_York
+Huntington,WV,USA,38.41925,-82.44515,America/New_York
+Huntsville,AL,,34.7304,-86.58594,America/Chicago
+Huntsville,TX,,30.72353,-95.55078,America/Chicago
+Huntsville,TX,USA,30.72353,-95.55078,America/Chicago
+Idaho Falls,ID,,43.46658,-112.03414,America/Boise
+Indianapolis,IN,,39.76838,-86.15804,America/Indiana/Indianapolis
+Indianapolis,IN,USA,39.76838,-86.15804,America/Indiana/Indianapolis
+Inglewood,CA,,33.96168,-118.35313,America/Los_Angeles
+Inglewood,CA,USA,33.96168,-118.35313,America/Los_Angeles
+Iowa City,IA,,41.66113,-91.53017,America/Chicago
+Iowa City,IA,USA,41.66113,-91.53017,America/Chicago
+Irvine,CA,,33.66946,-117.82311,America/Los_Angeles
+Ithaca,NY,,42.44063,-76.49661,America/New_York
+Itta Bena,MS,,32.29876,-90.18481,America/Chicago
+Jackson,MS,,32.29876,-90.18481,America/Chicago
+Jacksonville,AL,,34.7304,-86.58594,America/Chicago
+Jacksonville,AL,USA,34.7304,-86.58594,America/Chicago
+Jacksonville,FL,,30.33218,-81.65565,America/New_York
+Jacksonville,FL,USA,30.33218,-81.65565,America/New_York
+Jersey City,NJ,,40.72816,-74.07764,America/New_York
+Johnson City,TN,,36.31344,-82.35347,America/New_York
+Johnson City,TN,USA,36.31344,-82.35347,America/New_York
+Jonesboro,AR,,35.8423,-90.70428,America/Chicago
+Jonesboro,AR,USA,35.8423,-90.70428,America/Chicago
+Kalamazoo,MI,,42.29171,-85.58723,America/Detroit
+Kalamazoo,MI,USA,42.29171,-85.58723,America/Detroit
+Kansas City,KS,USA,39.11417,-94.62746,America/Chicago
+Kansas City,MO,,39.09973,-94.57857,America/Chicago
+Kansas City,MO,USA,39.09973,-94.57857,America/Chicago
+Kansas City,Missouri,,39.09973,-94.57857,America/Chicago
+Katy,TX,,29.78579,-95.8244,America/Chicago
+Kennesaw,GA,,34.02343,-84.61549,America/New_York
+Kennesaw,GA,USA,34.02343,-84.61549,America/New_York
+Kennewick,WA,,46.21125,-119.13723,America/Los_Angeles
+Kent,OH,,41.15367,-81.35789,America/New_York
+Kent,OH,USA,41.15367,-81.35789,America/New_York
+Kent,WA,,47.38093,-122.23484,America/Los_Angeles
+Kingston,RI,,41.82399,-71.41283,America/New_York
+Kingston,RI,USA,41.82399,-71.41283,America/New_York
+Kissimmee,FL,,28.30468,-81.41667,America/New_York
+Knoxville,TN,,35.96064,-83.92074,America/New_York
+Knoxville,TN,USA,35.96064,-83.92074,America/New_York
+Lafayette,LA,,30.22409,-92.01984,America/Chicago
+Lafayette,LA,USA,30.22409,-92.01984,America/Chicago
+Laie,HI,,21.30694,-157.85833,Pacific/Honolulu
+Lake Buena Vista,FL,,30.33218,-81.65565,America/New_York
+Lake Charles,LA,,30.21309,-93.2044,America/Chicago
+Lake Charles,LA,USA,30.21309,-93.2044,America/Chicago
+Lakeland,FL,,28.03947,-81.9498,America/New_York
+Landover,MD,USA,38.934,-76.89664,America/New_York
+Laramie,WY,,41.31137,-105.5911,America/Denver
+Laramie,WY,USA,41.31137,-105.5911,America/Denver
+Las Cruces,NM,,32.31232,-106.77834,America/Denver
+Las Cruces,NM,USA,32.31232,-106.77834,America/Denver
+Las Vegas,NV,,36.17497,-115.13722,America/Los_Angeles
+Las Vegas,NV,USA,36.17497,-115.13722,America/Los_Angeles
+Las Vegas,Nevada,,36.17497,-115.13722,America/Los_Angeles
+Laval,PQ,,45.56995,-73.692,America/Toronto
+Lawrence,KS,,38.97167,-95.23525,America/Chicago
+Lawrence,KS,USA,38.97167,-95.23525,America/Chicago
+Lawrenceville,NJ,,40.73566,-74.17237,America/New_York
+Lethbridge,AB,,49.69999,-112.81856,America/Edmonton
+Lewisburg,PA,,39.95238,-75.16362,America/New_York
+Lexington,KY,,37.98869,-84.47772,America/New_York
+Lexington,KY,USA,37.98869,-84.47772,America/New_York
+Lexington,VA,,36.85293,-75.97799,America/New_York
+Lincoln,NE,,40.8,-96.66696,America/Chicago
+Lincoln,NE,USA,40.8,-96.66696,America/Chicago
+Little Rock,AR,,34.74648,-92.28959,America/Chicago
+Little Rock,AR,USA,34.74648,-92.28959,America/Chicago
+Logan,UT,,41.73549,-111.83439,America/Denver
+Logan,UT,USA,41.73549,-111.83439,America/Denver
+London,,,51.50853,-0.12574,Europe/London
+London,,England,51.50853,-0.12574,Europe/London
+London,England,,51.50853,-0.12574,Europe/London
+London,UK,,51.50853,-0.12574,Europe/London
+Long Beach,CA,,33.76696,-118.18923,America/Los_Angeles
+Loretto,PA,,39.95238,-75.16362,America/New_York
+Lorman,MS,,32.29876,-90.18481,America/Chicago
+Los Angeles,CA,,34.05223,-118.24368,America/Los_Angeles
+Los Angeles,CA,USA,34.05223,-118.24368,America/Los_Angeles
+Los Angeles,California,,34.05223,-118.24368,America/Los_Angeles
+Louisville,KY,,38.25424,-85.75941,America/Kentucky/Louisville
+Louisville,KY,USA,38.25424,-85.75941,America/Kentucky/Louisville
+Lowell,MA,,42.63342,-71.31617,America/New_York
+Lubbock,TX,,33.57786,-101.85517,America/Chicago
+Lubbock,TX,USA,33.57786,-101.85517,America/Chicago
+Lynchburg,VA,,37.41375,-79.14225,America/New_York
+Lynchburg,VA,USA,37.41375,-79.14225,America/New_York
+Macomb,IL,,40.45921,-90.6718,America/Chicago
+Macomb,IL,USA,40.45921,-90.6718,America/Chicago
+Macon,GA,,32.84069,-83.6324,America/New_York
+Madison,AL,USA,34.69926,-86.74833,America/Chicago
+Madison,WI,,43.07305,-89.40123,America/Chicago
+Madison,WI,USA,43.07305,-89.40123,America/Chicago
+Malibu,CA,,34.05223,-118.24368,America/Los_Angeles
+Manhattan,KS,,39.18361,-96.57167,America/Chicago
+Manhattan,KS,USA,39.18361,-96.57167,America/Chicago
+Marietta,GA,,33.9526,-84.54993,America/New_York
+Martin,TN,,36.16589,-86.78444,America/Chicago
+Martin,TN,USA,36.16589,-86.78444,America/Chicago
+Maui,HI,,21.30694,-157.85833,Pacific/Honolulu
+Melbourne,FL,,28.08363,-80.60811,America/New_York
+Memphis,TN,,35.14953,-90.04898,America/Chicago
+Memphis,TN,USA,35.14953,-90.04898,America/Chicago
+Mexico City,,,19.42847,-99.12766,America/Mexico_City
+Miami,FL,,25.77427,-80.19366,America/New_York
+Miami,FL,USA,25.77427,-80.19366,America/New_York
+Miami,Florida,,25.77427,-80.19366,America/New_York
+Miami Gardens,FL,USA,25.94204,-80.2456,America/New_York
+Miami Shores,FL,,30.33218,-81.65565,America/New_York
+Midland,MI,,43.61558,-84.24721,America/Detroit
+Midland,TX,,31.99735,-102.07791,America/Chicago
+Milwaukee,WI,,43.0389,-87.90647,America/Chicago
+Milwaukee,Wisconsin,,43.0389,-87.90647,America/Chicago
+Minneapolis,MN,,44.97997,-93.26384,America/Chicago
+Minneapolis,MN,USA,44.97997,-93.26384,America/Chicago
+Minneapolis,Minnesota,,44.97997,-93.26384,America/Chicago
+Missoula,MT,,46.87215,-113.994,America/Denver
+Missoula,MT,USA,46.87215,-113.994,America/Denver
+Mobile,AL,,30.69436,-88.04305,America/Chicago
+Mobile,AL,USA,30.69436,-88.04305,America/Chicago
+Moline,IL,,41.5067,-90.51513,America/Chicago
+Moncton,NB,,46.09454,-64.7965,America/Moncton
+Monroe,LA,,32.50931,-92.1193,America/Chicago
+Monroe,LA,USA,32.50931,-92.1193,America/Chicago
+Montego Bay,Jamaica,,18.47116,-77.91883,America/Jamaica
+Montgomery,AL,,32.36681,-86.29997,America/Chicago
+Montgomery,AL,USA,32.36681,-86.29997,America/Chicago
+Montreal,PQ,,45.50884,-73.58781,America/Toronto
+Montreal,QC,Canada,45.50884,-73.58781,America/Toronto
+Moon Township,PA,,39.95238,-75.16362,America/New_York
+Moon Township,PA,USA,39.95238,-75.16362,America/New_York
+Moraga,CA,,37.83493,-122.12969,America/Los_Angeles
+Morehead,KY,,38.25424,-85.75941,America/Kentucky/Louisville
+Morgantown,WV,,39.62953,-79.9559,America/New_York
+Morgantown,WV,USA,39.62953,-79.9559,America/New_York
+Moscow,ID,,46.73239,-117.00017,America/Los_Angeles
+Moscow,ID,USA,46.73239,-117.00017,America/Los_Angeles
+Mount Pleasant,MI,,43.59781,-84.76751,America/Detroit
+Mount Pleasant,MI,USA,43.59781,-84.76751,America/Detroit
+Muncie,IN,,40.19338,-85.38636,America/Indiana/Indianapolis
+Muncie,IN,USA,40.19338,-85.38636,America/Indiana/Indianapolis
+Murfreesboro,TN,,35.84562,-86.39027,America/Chicago
+Murfreesboro,TN,USA,35.84562,-86.39027,America/Chicago
+Murray,KY,,36.61033,-88.31476,America/Chicago
+Murray,KY,USA,36.61033,-88.31476,America/Chicago
+Nacogdoches,TX,,31.60351,-94.65549,America/Chicago
+Naples,FL,,26.14234,-81.79596,America/New_York
+Nashville,TN,,36.16589,-86.78444,America/Chicago
+Nashville,TN,USA,36.16589,-86.78444,America/Chicago
+Nassau,,Bahamas,25.05823,-77.34306,America/Nassau
+Nassau,Bahamas,,25.05823,-77.34306,America/Nassau
+Natchitoches,LA,,31.76072,-93.08627,America/Chicago
+Natchitoches,LA,USA,31.76072,-93.08627,America/Chicago
+New Britain,CT,,41.66121,-72.77954,America/New_York
+New Haven,CT,,41.30815,-72.92816,America/New_York
+New Orleans,LA,,29.95465,-90.07507,America/Chicago
+New Orleans,LA,USA,29.95465,-90.07507,America/Chicago
+New Rochelle,NY,,40.91149,-73.78235,America/New_York
+New York,NY,,40.71427,-74.00597,America/New_York
+New York,NY,USA,40.71427,-74.00597,America/New_York
+Newark,DE,,39.68372,-75.74966,America/New_York
+Newark,DE,USA,39.68372,-75.74966,America/New_York
+Newark,NJ,,40.73566,-74.17237,America/New_York
+Newark,NJ,USA,40.73566,-74.17237,America/New_York
+Niagara Falls,NY,,43.0945,-79.05671,America/New_York
+Niceville,FL,,30.33218,-81.65565,America/New_York
+Norfolk,VA,,36.84681,-76.28522,America/New_York
+Norfolk,VA,USA,36.84681,-76.28522,America/New_York
+Normal,AL,,34.7304,-86.58594,America/Chicago
+Normal,IL,,40.5142,-88.99063,America/Chicago
+Normal,IL,USA,40.5142,-88.99063,America/Chicago
+Norman,OK,,35.22257,-97.43948,America/Chicago
+Norman,OK,USA,35.22257,-97.43948,America/Chicago
+North Andover,MA,,42.6987,-71.13506,America/New_York
+North Charleston,SC,,32.85462,-79.97481,America/New_York
+North Little Rock,AR,,34.76954,-92.26709,America/Chicago
+Northridge,CA,,34.22834,-118.53675,America/Los_Angeles
+Notre Dame,IN,USA,39.76838,-86.15804,America/Indiana/Indianapolis
+Nuevo Leon,Mexico,,,,
+Oakland,CA,,37.80437,-122.2708,America/Los_Angeles
+Oakland,California,,37.80437,-122.2708,America/Los_Angeles
+Oceanside,CA,,33.19587,-117.37948,America/Los_Angeles
+Ogden,UT,,41.223,-111.97383,America/Denver
+Ogden,UT,USA,41.223,-111.97383,America/Denver
+Oklahoma City,OK,,35.46756,-97.51643,America/Chicago
+Omaha,NE,,41.25626,-95.94043,America/Chicago
+Omaha,Nebraska,,41.25626,-95.94043,America/Chicago
+Orangeburg,SC,,34.00071,-81.03481,America/New_York
+Orem,UT,,40.2969,-111.69465,America/Denver
+Orlando,FL,,28.53834,-81.37924,America/New_York
+Orlando,FL,USA,28.53834,-81.37924,America/New_York
+Orono,ME,,43.65737,-70.2589,America/New_York
+Orono,ME,USA,43.65737,-70.2589,America/New_York
+Ottawa,ON,Canada,45.41117,-75.69812,America/Toronto
+Oxford,MS,,34.3665,-89.51925,America/Chicago
+Oxford,MS,USA,34.3665,-89.51925,America/Chicago
+Oxford,OH,,39.507,-84.74523,America/New_York
+Oxford,OH,USA,39.507,-84.74523,America/New_York
+Palm Springs,CA,,33.8303,-116.54529,America/Los_Angeles
+Paris,,,48.85341,2.3488,Europe/Paris
+Pasadena,CA,USA,34.14778,-118.14452,America/Los_Angeles
+Pensacola,FL,,30.42131,-87.21691,America/Chicago
+Peoria,IL,,40.69365,-89.58899,America/Chicago
+Philadelphia,PA,,39.95238,-75.16362,America/New_York
+Philadelphia,PA,USA,39.95238,-75.16362,America/New_York
+Philadelphia,Pennsylvania,,39.95238,-75.16362,America/New_York
+Phoenix,AZ,,33.44838,-112.07404,America/Phoenix
+Phoenix,AZ,USA,33.44838,-112.07404,America/Phoenix
+Phoenix,Arizona,,33.44838,-112.07404,America/Phoenix
+Pine Bluff,AR,,34.22843,-92.0032,America/Chicago
+Piscataway,NJ,,40.49927,-74.39904,America/New_York
+Piscataway,NJ,USA,40.49927,-74.39904,America/New_York
+Pittsburgh,PA,,40.44062,-79.99589,America/New_York
+Pittsburgh,PA,USA,40.44062,-79.99589,America/New_York
+Pittsburgh,Pennsylvania,,40.44062,-79.99589,America/New_York
+Pocatello,ID,,42.8713,-112.44553,America/Boise
+Pocatello,ID,USA,42.8713,-112.44553,America/Boise
+Portland,ME,,43.65737,-70.2589,America/New_York
+Portland,OR,,45.52345,-122.67621,America/Los_Angeles
+Portland,OR,USA,45.52345,-122.67621,America/Los_Angeles
+Poughkeepsie,NY,,41.70037,-73.92097,America/New_York
+Prague,,Czechia,50.08804,14.42076,Europe/Prague
+Prairie View,TX,,29.76328,-95.36327,America/Chicago
+Prairie View,TX,USA,29.76328,-95.36327,America/Chicago
+Prescott Valley,AZ,,34.61002,-112.31572,America/Phoenix
+Princess Anne,MD,,39.29038,-76.61219,America/New_York
+Princeton,NJ,,40.34872,-74.65905,America/New_York
+Providence,RI,,41.82399,-71.41283,America/New_York
+Provo,UT,,40.23384,-111.65853,America/Denver
+Provo,UT,USA,40.23384,-111.65853,America/Denver
+Pullman,WA,,46.73127,-117.17962,America/Los_Angeles
+Pullman,WA,USA,46.73127,-117.17962,America/Los_Angeles
+Queens,NY,,40.68149,-73.83652,America/New_York
+Queens,NY,USA,40.68149,-73.83652,America/New_York
+Queens,New York,,40.68149,-73.83652,America/New_York
+Radford,VA,,37.13179,-80.57645,America/New_York
+Raleigh,NC,,35.7721,-78.63861,America/New_York
+Raleigh,NC,USA,35.7721,-78.63861,America/New_York
+Ramstein,Germany,,,,
+Rapid City,SD,,44.08054,-103.23101,America/Denver
+Reading,PA,,40.33565,-75.92687,America/New_York
+Reno,NV,,39.52963,-119.8138,America/Los_Angeles
+Reno,NV,USA,39.52963,-119.8138,America/Los_Angeles
+Richmond,KY,,37.74786,-84.29465,America/New_York
+Richmond,KY,USA,37.74786,-84.29465,America/New_York
+Richmond,VA,,37.55376,-77.46026,America/New_York
+Richmond,VA,USA,37.55376,-77.46026,America/New_York
+Riverdale,NY,,40.71427,-74.00597,America/New_York
+Riverside,CA,,33.95335,-117.39616,America/Los_Angeles
+Rochester,MI,,42.33143,-83.04575,America/Detroit
+Rochester,NY,,43.15478,-77.61556,America/New_York
+Rock Hill,SC,,34.92487,-81.02508,America/New_York
+Rome,Italy,,41.89193,12.51133,Europe/Rome
+Rosemont,IL,,41.85003,-87.65005,America/Chicago
+Rosemont,PA,,39.95238,-75.16362,America/New_York
+Ruston,LA,,32.52321,-92.63793,America/Chicago
+Ruston,LA,USA,32.52321,-92.63793,America/Chicago
+Sacramento,CA,,38.58157,-121.4944,America/Los_Angeles
+Sacramento,CA,USA,38.58157,-121.4944,America/Los_Angeles
+Sacramento,California,,38.58157,-121.4944,America/Los_Angeles
+Saint Bonaventure,NY,,40.71427,-74.00597,America/New_York
+Saint Charles,MO,,38.78394,-90.48123,America/Chicago
+Saint George,UT,USA,37.10415,-113.58412,America/Denver
+Saint Paul,MN,,44.94441,-93.09327,America/Chicago
+Saint Paul,MN,USA,44.94441,-93.09327,America/Chicago
+Saint Thomas,Virgin Islands,,42.77361,-81.18038,America/Toronto
+Salt Lake City,UT,,40.76078,-111.89105,America/Denver
+Salt Lake City,UT,USA,40.76078,-111.89105,America/Denver
+San Antonio,TX,,29.42412,-98.49363,America/Chicago
+San Antonio,TX,USA,29.42412,-98.49363,America/Chicago
+San Diego,CA,,32.71571,-117.16472,America/Los_Angeles
+San Diego,CA,USA,32.71571,-117.16472,America/Los_Angeles
+San Diego,California,,32.71571,-117.16472,America/Los_Angeles
+San Francisco,CA,,37.77493,-122.41942,America/Los_Angeles
+San Francisco,California,,37.77493,-122.41942,America/Los_Angeles
+San Jose,CA,,37.33939,-121.89496,America/Los_Angeles
+San Jose,CA,USA,37.33939,-121.89496,America/Los_Angeles
+San Juan,,Puerto Rico,18.46633,-66.10572,America/Puerto_Rico
+San Juan,Puerto Rico,,18.46633,-66.10572,America/Puerto_Rico
+San Juan Capistrano,CA,,33.50169,-117.66255,America/Los_Angeles
+San Luis Obispo,CA,,35.28275,-120.65962,America/Los_Angeles
+San Luis Obispo,CA,USA,35.28275,-120.65962,America/Los_Angeles
+San Marcos,TX,,29.88327,-97.94139,America/Chicago
+San Marcos,TX,USA,29.88327,-97.94139,America/Chicago
+Santa Barbara,CA,,34.42083,-119.69819,America/Los_Angeles
+Santa Clara,CA,,37.35411,-121.95524,America/Los_Angeles
+Santa Clara,CA,USA,37.35411,-121.95524,America/Los_Angeles
+Santa Cruz,CA,,36.97412,-122.0308,America/Los_Angeles
+Savannah,GA,,32.08354,-81.09983,America/New_York
+Seaside,CA,,36.61107,-121.85162,America/Los_Angeles
+Seattle,WA,,47.60621,-122.33207,America/Los_Angeles
+Seattle,WA,USA,47.60621,-122.33207,America/Los_Angeles
+Seattle,Washington,,47.60621,-122.33207,America/Los_Angeles
+Seoul,,,37.566,126.9784,Asia/Seoul
+Shanghai,China,,31.22222,121.45806,Asia/Shanghai
+Shreveport,LA,,32.52515,-93.75018,America/Chicago
+Shreveport,LA,USA,32.52515,-93.75018,America/Chicago
+Sioux City,IA,,42.49999,-96.40031,America/Chicago
+Sioux Falls,SD,,43.54369,-96.72796,America/Chicago
+Smithfield,RI,,41.92204,-71.54951,America/New_York
+South Bend,IN,,41.68338,-86.25001,America/Indiana/Indianapolis
+South Easton,MA,,42.35843,-71.05977,America/New_York
+South Orange,NJ,,40.74899,-74.26126,America/New_York
+South Padre Island,TX,,29.76328,-95.36327,America/Chicago
+Southaven,MS,,34.98898,-90.01259,America/Chicago
+Spartanburg,SC,,34.94957,-81.93205,America/New_York
+Spartanburg,SC,USA,34.94957,-81.93205,America/New_York
+Spokane,WA,,47.65966,-117.42908,America/Los_Angeles
+Springfield,MA,,42.10148,-72.58981,America/New_York
+Springfield,MO,,37.21533,-93.29824,America/Chicago
+Springfield,MO,USA,37.21533,-93.29824,America/Chicago
+St. Augustine,FL,,30.33218,-81.65565,America/New_York
+St. George,UT,,37.10415,-113.58412,America/Denver
+St. Louis,MO,,38.62727,-90.19789,America/Chicago
+St. Louis,MO,USA,38.62727,-90.19789,America/Chicago
+St. Louis,Missouri,,38.62727,-90.19789,America/Chicago
+St. Petersburg,FL,,27.77086,-82.67927,America/New_York
+St. Petersburg,FL,USA,27.77086,-82.67927,America/New_York
+St. Petersburg,Florida,,27.77086,-82.67927,America/New_York
+Stanford,CA,,34.05223,-118.24368,America/Los_Angeles
+Stanford,CA,USA,34.05223,-118.24368,America/Los_Angeles
+Starkville,MS,,33.45049,-88.81961,America/Chicago
+Starkville,MS,USA,33.45049,-88.81961,America/Chicago
+Stateline,NV,,36.17497,-115.13722,America/Los_Angeles
+Stateline,NV,USA,36.17497,-115.13722,America/Los_Angeles
+Staten Island,NY,,40.56233,-74.13986,America/New_York
+Statesboro,GA,,32.44879,-81.78317,America/New_York
+Statesboro,GA,USA,32.44879,-81.78317,America/New_York
+Stephenville,TX,,32.2207,-98.20226,America/Chicago
+Stephenville,TX,USA,32.2207,-98.20226,America/Chicago
+Stillwater,OK,,36.11561,-97.05837,America/Chicago
+Stillwater,OK,USA,36.11561,-97.05837,America/Chicago
+Stockholm,,Sweden,59.32938,18.06871,Europe/Stockholm
+Stockton,CA,,37.9577,-121.29078,America/Los_Angeles
+Stony Brook,NY,,40.71427,-74.00597,America/New_York
+Stony Brook,NY,USA,40.71427,-74.00597,America/New_York
+Storrs,CT,,41.80843,-72.24952,America/New_York
+Sunrise,FL,,26.13397,-80.1131,America/New_York
+Sunrise,FL,USA,26.13397,-80.1131,America/New_York
+Sydney,NSW,Australia,-33.86785,151.20732,Australia/Sydney
+Syracuse,NY,,43.04812,-76.14742,America/New_York
+Syracuse,NY,USA,43.04812,-76.14742,America/New_York
+Tallahassee,FL,,30.43826,-84.28073,America/New_York
+Tallahassee,FL,USA,30.43826,-84.28073,America/New_York
+Tampa,FL,,27.94752,-82.45843,America/New_York
+Tampa,FL,USA,27.94752,-82.45843,America/New_York
+Tampa,Florida,,27.94752,-82.45843,America/New_York
+Tampere,,Finland,61.49911,23.78712,Europe/Helsinki
+Tempe,AZ,,33.41477,-111.90931,America/Phoenix
+Tempe,AZ,USA,33.41477,-111.90931,America/Phoenix
+Terre Haute,IN,,39.4667,-87.41391,America/Indiana/Indianapolis
+Terre Haute,IN,USA,39.4667,-87.41391,America/Indiana/Indianapolis
+Thibodaux,LA,,29.95465,-90.07507,America/Chicago
+Thibodaux,LA,USA,29.95465,-90.07507,America/Chicago
+Thousand Oaks,CA,,34.17056,-118.83759,America/Los_Angeles
+Tokyo,Japan,,35.6895,139.69171,Asia/Tokyo
+Toledo,OH,,41.66394,-83.55521,America/New_York
+Toledo,OH,USA,41.66394,-83.55521,America/New_York
+Toronto,ON,,43.70643,-79.39864,America/Toronto
+Toronto,ON,Canada,43.70643,-79.39864,America/Toronto
+Toronto,Ontario,,43.70643,-79.39864,America/Toronto
+Towson,MD,,39.4015,-76.60191,America/New_York
+Towson,MD,USA,39.4015,-76.60191,America/New_York
+Trenton,NJ,,40.21705,-74.74294,America/New_York
+Troy,AL,,31.80877,-85.96995,America/Chicago
+Troy,AL,USA,31.80877,-85.96995,America/Chicago
+Tucson,AZ,,32.22174,-110.92648,America/Phoenix
+Tucson,AZ,USA,32.22174,-110.92648,America/Phoenix
+Tulsa,OK,,36.15398,-95.99277,America/Chicago
+Tulsa,OK,USA,36.15398,-95.99277,America/Chicago
+Tupelo,MS,,34.25807,-88.70464,America/Chicago
+Tuscaloosa,AL,,33.20984,-87.56917,America/Chicago
+Tuscaloosa,AL,USA,33.20984,-87.56917,America/Chicago
+USAF Academy,CO,USA,39.73915,-104.9847,America/Denver
+Uncasville,CT,,41.17923,-73.18945,America/New_York
+Union,NJ,,40.6976,-74.2632,America/New_York
+Uniondale,NY,,40.70038,-73.59291,America/New_York
+Uniondale,NY,USA,40.70038,-73.59291,America/New_York
+University Park,PA,,39.95238,-75.16362,America/New_York
+University Park,PA,USA,39.95238,-75.16362,America/New_York
+Valparaiso,IN,,41.47309,-87.06114,America/Chicago
+Vancouver,BC,,49.24966,-123.11934,America/Vancouver
+Vancouver,BC,Canada,49.24966,-123.11934,America/Vancouver
+Vermillion,SD,,43.54369,-96.72796,America/Chicago
+Vermillion,SD,USA,43.54369,-96.72796,America/Chicago
+Villanova,PA,,39.95238,-75.16362,America/New_York
+Waco,TX,,31.54933,-97.14667,America/Chicago
+Waco,TX,USA,31.54933,-97.14667,America/Chicago
+Washington,DC,,38.89511,-77.03637,America/New_York
+Washington,DC,USA,38.89511,-77.03637,America/New_York
+Washington,District of Columbia,,38.89511,-77.03637,America/New_York
+West Hartford,CT,,41.76204,-72.74204,America/New_York
+West Haven,CT,,41.27065,-72.94705,America/New_York
+West Lafayette,IN,,40.42587,-86.90807,America/Indiana/Indianapolis
+West Lafayette,IN,USA,40.42587,-86.90807,America/Indiana/Indianapolis
+West Long Branch,NJ,,40.73566,-74.17237,America/New_York
+West Long Branch,NJ,USA,40.73566,-74.17237,America/New_York
+West Point,NY,,40.71427,-74.00597,America/New_York
+West Point,NY,USA,40.71427,-74.00597,America/New_York
+Westwego,LA,,29.95465,-90.07507,America/Chicago
+White Plains,NY,,41.03399,-73.76291,America/New_York
+White Sulphur Springs,WV,,38.41925,-82.44515,America/New_York
+Wichita,KS,,37.69224,-97.33754,America/Chicago
+Wilkes Barre Township,PA,,39.95238,-75.16362,America/New_York
+Williamsburg,VA,,37.2707,-76.70746,America/New_York
+Williamsburg,VA,USA,37.2707,-76.70746,America/New_York
+Williamsport,Pennsylvania,,41.24119,-77.00108,America/New_York
+Wilmington,DE,,39.74595,-75.54659,America/New_York
+Wilmington,NC,,34.23556,-77.94604,America/New_York
+Winnipeg,MB,Canada,49.8844,-97.14704,America/Winnipeg
+Winston-Salem,NC,,36.09986,-80.24422,America/New_York
+Winston-Salem,NC,USA,36.09986,-80.24422,America/New_York
+Worcester,MA,,42.26259,-71.80229,America/New_York
+Xenia,OH,,39.68478,-83.92965,America/New_York
+Youngstown,OH,,41.09978,-80.64952,America/New_York
+Youngstown,OH,USA,41.09978,-80.64952,America/New_York
+Ypsilanti,MI,,42.24115,-83.61299,America/Detroit
+Ypsilanti,MI,USA,42.24115,-83.61299,America/Detroit
+,,Poland,52.24424,21.08545,Europe/Warsaw
+Almaty,,Kazakhstan,43.25249,76.9115,Asia/Almaty
+Amsterdam,,Netherlands,52.37403,4.88969,Europe/Amsterdam
+Annapolis,Maryland,,38.97859,-76.49184,America/New_York
+Antwerp,,Belgium,51.22047,4.40026,Europe/Brussels
+Astana,,Kazakhstan,51.1801,71.44598,Asia/Almaty
+Athens,,Greece,37.98376,23.72784,Europe/Athens
+Atlanta,Georgia,USA,33.749,-84.38798,America/New_York
+Attard,,Malta,,,
+Aue,,Germany,50.59034,12.70657,Europe/Berlin
+Austin,Texas,USA,30.26715,-97.74306,America/Chicago
+Baku,,Azerbaijan,40.37767,49.89201,Asia/Baku
+Baltimore,Maryland,USA,39.29038,-76.61219,America/New_York
+Barcelona,,Spain,41.38879,2.15899,Europe/Madrid
+Basel,,Switzerland,47.55839,7.57327,Europe/Zurich
+Be'er Sheva,,Israel,31.25181,34.7913,Asia/Jerusalem
+Belfast,,Northern Ireland,54.59682,-5.92541,Europe/London
+Belgrade,,Serbia,44.80401,20.46513,Europe/Belgrade
+Bergamo,,Italy,45.69601,9.66721,Europe/Rome
+Berlin,,Germany,52.52437,13.41053,Europe/Berlin
+Bern,,Switzerland,46.94809,7.44744,Europe/Zurich
+Bilbao,,Spain,43.26271,-2.92528,Europe/Madrid
+Birmingham,,England,52.48142,-1.89983,Europe/London
+Bodø/Glimt,,Norway,,,
+Bologna,,Italy,44.49381,11.33875,Europe/Rome
+Borisov,,Belarus,54.2279,28.505,Europe/Minsk
+Bournemouth,,England,50.72048,-1.8795,Europe/London
+Boyds,Maryland,USA,39.29038,-76.61219,America/New_York
+Braga,,Portugal,41.5514,-8.42311,Europe/Lisbon
+Bratislava,,,48.14816,17.10674,Europe/Bratislava
+Bratislava,,Slovakia,48.14816,17.10674,Europe/Bratislava
+Brentford,,England,,,
+Bridgeview,Illinois,USA,41.75003,-87.80422,America/Chicago
+Brugge,,Belgium,51.20892,3.22424,Europe/Brussels
+Brussels,,Belgium,50.85045,4.34878,Europe/Brussels
+Bucuresti,,Romania,44.43225,26.10626,Europe/Bucharest
+Budapest,,Hungary,47.49835,19.04045,Europe/Budapest
+Burnley,,England,53.8,-2.23333,Europe/London
+Cardiff,,Wales,51.48,-3.18,Europe/London
+Carson,California,USA,33.83141,-118.28202,America/Los_Angeles
+Charlotte,North Carolina,USA,35.22709,-80.84313,America/New_York
+Chester,Pennsylvania,USA,39.84753,-75.35785,America/New_York
+Chicago,Illinois,USA,41.85003,-87.65005,America/Chicago
+Cincinnati,Ohio,USA,39.12711,-84.51439,America/New_York
+Cleveland,Ohio,USA,41.4995,-81.69541,America/New_York
+Cluj,,Romania,46.76667,23.6,Europe/Bucharest
+Columbus,Ohio,USA,39.96118,-82.99879,America/New_York
+Commerce City,Colorado,USA,39.80832,-104.93387,America/Denver
+Como,,Italy,45.80819,9.0832,Europe/Rome
+Copenhagen,,Denmark,55.67594,12.56553,Europe/Copenhagen
+Cork,,Republic of Ireland,51.89797,-8.47061,Europe/Dublin
+Coventry,,England,52.40656,-1.51217,Europe/London
+Denver,Colorado,USA,39.73915,-104.9847,America/Denver
+Dudelange,,Luxembourg,49.48056,6.0875,Europe/Luxembourg
+Dundalk,,Republic of Ireland,39.25066,-76.52052,America/New_York
+East Hartford,Connecticut,USA,41.78232,-72.61203,America/New_York
+Eindhoven,,Netherlands,51.44083,5.47778,Europe/Amsterdam
+Falmer,,England,,,
+Felcsút,,Hungary,,,
+Fort Lauderdale,Florida,USA,26.12231,-80.14338,America/New_York
+Foxborough,Massachusetts,USA,42.35843,-71.05977,America/New_York
+Frankfurt,,Germany,50.11552,8.68417,Europe/Berlin
+Gelsenkirchen,,Germany,51.50508,7.09654,Europe/Berlin
+Genk,,Belgium,50.965,5.50082,Europe/Brussels
+Girona,,Spain,41.98311,2.82493,Europe/Madrid
+Glasgow,,Scotland,55.86515,-4.25763,Europe/London
+Gliwice,,Poland,50.29761,18.67658,Europe/Warsaw
+Graz,,Austria,47.06733,15.44197,Europe/Vienna
+Guingamp,,France,,,
+Gøta,,,,,
+Hafnarfjöróur,,Iceland,,,
+Haifa,,Israel,32.81303,34.99928,Asia/Jerusalem
+Hamburg Norderstedt,,Germany,,,
+Harrison,New Jersey,USA,40.74649,-74.15626,America/New_York
+Herning,,Denmark,56.13615,8.97662,Europe/Copenhagen
+Houston,Texas,USA,29.76328,-95.36327,America/Chicago
+Huddersfield,,England,53.64904,-1.78416,Europe/London
+Hull,,England,53.7446,-0.33525,Europe/London
+Ipswich,,England,52.05917,1.15545,Europe/London
+Istanbul,,Türkiye,41.01384,28.94966,Europe/Istanbul
+Kansas City,Kansas,USA,39.11417,-94.62746,America/Chicago
+Kansas City,Missouri,USA,39.09973,-94.57857,America/Chicago
+Kharkiv,,Ukraine,49.98177,36.25475,Europe/Kyiv
+Kiev,,Ukraine,50.45466,30.5238,Europe/Kyiv
+Klagenfurt,,Austria,46.62472,14.30528,Europe/Vienna
+Kolossi,,Cyprus,,,
+Krasnodar,,Russia,45.04534,38.98178,Europe/Moscow
+Kutaisi,,Georgia,42.26791,42.69459,Asia/Tbilisi
+Leeds,,England,53.79648,-1.54785,Europe/London
+Leicester,,England,52.6386,-1.13169,Europe/London
+Leipzig,,Germany,51.33962,12.37129,Europe/Berlin
+Lens,,France,50.43302,2.82791,Europe/Paris
+Leverkusen,,Germany,51.0303,6.98432,Europe/Berlin
+Liege,,Belgium,50.63373,5.56749,Europe/Brussels
+Lille,,France,50.63391,3.05512,Europe/Paris
+Linz,,Austria,48.30639,14.28611,Europe/Vienna
+Lisbon,,Portugal,38.72509,-9.1498,Europe/Lisbon
+Liverpool,,England,53.41058,-2.97794,Europe/London
+Ljubljana,,Slovenia,46.05108,14.50513,Europe/Ljubljana
+Los Angeles,California,USA,34.05223,-118.24368,America/Los_Angeles
+Luton,,England,51.87967,-0.41748,Europe/London
+Luxembourg City,,Luxembourg,49.60982,6.13268,Europe/Luxembourg
+Lyon,,France,45.74906,4.84789,Europe/Paris
+Madrid,,Spain,40.4165,-3.70256,Europe/Madrid
+Malmo,,Sweden,55.60587,13.00073,Europe/Stockholm
+Manchester,,England,53.48095,-2.23743,Europe/London
+Manises,,Spain,39.49139,-0.46349,Europe/Madrid
+Maribor,,Slovenia,46.55583,15.64593,Europe/Ljubljana
+Marijampole,,Lithuania,54.55787,23.35004,Europe/Vilnius
+Marseille,,France,43.29695,5.38107,Europe/Paris
+Miami,Florida,USA,25.77427,-80.19366,America/New_York
+Milano,,Italy,45.46427,9.18951,Europe/Rome
+Minneapolis,Minnesota,USA,44.97997,-93.26384,America/Chicago
+Monaco,,France,,,
+Montreal,,Canada,45.50884,-73.58781,America/Toronto
+Moscow,,Russia,55.75204,37.61781,Europe/Moscow
+Mostar,,Bosnia and Herzegovina,43.34333,17.80806,Europe/Sarajevo
+Mönchengladbach,,Germany,51.18539,6.44172,Europe/Berlin
+München,,Germany,48.13743,11.57549,Europe/Berlin
+Napoli,,Italy,40.85216,14.26811,Europe/Rome
+Nashville,Tennessee,USA,36.16589,-86.78444,America/Chicago
+Netanya,,Israel,32.33291,34.85992,Asia/Jerusalem
+New York,New York,USA,40.71427,-74.00597,America/New_York
+New York City,,USA,40.71427,-74.00597,America/New_York
+Newcastle-upon-Tyne,,England,54.97328,-1.61396,Europe/London
+Nice,,France,43.70313,7.26608,Europe/Paris
+Nicosia,,Cyprus,35.17284,33.35397,Asia/Nicosia
+Niksic,,Montenegro,,,
+Norwich,,England,52.62783,1.29834,Europe/London
+Nottingham,,England,52.9536,-1.15047,Europe/London
+Orlando,Florida,USA,28.53834,-81.37924,America/New_York
+Oswestry,,Wales,52.86195,-3.05497,Europe/London
+Paris,,France,48.85341,2.3488,Europe/Paris
+Pasadena,California,USA,34.14778,-118.14452,America/Los_Angeles
+Piraeus,,Greece,37.94203,23.64619,Europe/Athens
+Plzen,,Czechia,49.74747,13.37759,Europe/Prague
+Portland,Oregon,USA,45.52345,-122.67621,America/Los_Angeles
+Porto,,Portugal,41.1485,-8.61097,Europe/Lisbon
+Prishtina,,Kosovo,42.67272,21.16688,Europe/Belgrade
+Razgrad,,Bulgaria,43.53331,26.51849,Europe/Sofia
+Rennes,,France,48.11109,-1.67431,Europe/Paris
+Reykjavik,,Iceland,64.13548,-21.89541,Atlantic/Reykjavik
+Riga,,Latvia,56.946,24.10589,Europe/Riga
+Rijeka,,Croatia,45.32673,14.44241,Europe/Zagreb
+Roma,,Italy,41.89193,12.51133,Europe/Rome
+Rotterdam,,Netherlands,51.9225,4.47917,Europe/Amsterdam
+Saint Paul,Minnesota,USA,44.94441,-93.09327,America/Chicago
+Saint Petersburg,,Russia,59.93863,30.31413,Europe/Moscow
+Saint-Denis,,France,48.93564,2.35387,Europe/Paris
+Salzburg,,Austria,47.79941,13.04399,Europe/Vienna
+San Diego,California,USA,32.71571,-117.16472,America/Los_Angeles
+San Jose,California,USA,37.33939,-121.89496,America/Los_Angeles
+San Sebastian,,Spain,43.31283,-1.97499,Europe/Madrid
+Sandy,Utah,USA,40.59161,-111.8841,America/Denver
+Santa Clara,California,USA,37.35411,-121.95524,America/Los_Angeles
+Sarajevo,,Bosnia and Herzegovina,43.84864,18.35644,Europe/Sarajevo
+Seattle,Washington,USA,47.60621,-122.33207,America/Los_Angeles
+Sevilla,,Spain,37.38283,-5.97317,Europe/Madrid
+Sheffield,,England,53.38297,-1.4659,Europe/London
+Shkoder,,Albania,42.06828,19.51258,Europe/Tirane
+Sinsheim,,Germany,49.2529,8.87867,Europe/Berlin
+Skopje,,North Macedonia,41.99646,21.43141,Europe/Skopje
+Southampton,,England,50.90395,-1.40428,Europe/London
+St. Louis,Missouri,USA,38.62727,-90.19789,America/Chicago
+Stanford,California,USA,34.05223,-118.24368,America/Los_Angeles
+Stavanger,,Norway,58.97005,5.73332,Europe/Oslo
+Stoke-on-Trent,,England,53.00415,-2.18538,Europe/London
+Stuttgart,,Germany,48.78232,9.17702,Europe/Berlin
+Sunderland,,England,54.90465,-1.38222,Europe/London
+Swansea,,Wales,51.62079,-3.94323,Europe/London
+Ta'Qali,,Malta,,,
+Tallinn,,Estonia,59.43696,24.75353,Europe/Tallinn
+Tbilisi,,Georgia,41.69143,44.83412,Asia/Tbilisi
+Thessaloniki,,Greece,40.64072,22.93493,Europe/Athens
+Tirane,,Japan,,,
+Tiraspol,,Moldova,46.84275,29.6284,Europe/Chisinau
+Torino,,Italy,45.07049,7.68682,Europe/Rome
+Toronto,,Canada,43.70643,-79.39864,America/Toronto
+Toyota Stadium,,USA,,,
+Trnava,,Slovakia,48.37773,17.58603,Europe/Bratislava
+Trondheim,,Norway,63.43049,10.39506,Europe/Oslo
+Tórshavn,,Faroe Islands,62.00973,-6.77164,Atlantic/Faroe
+Vancouver,,Canada,49.24966,-123.11934,America/Vancouver
+Villarreal,,Spain,,,
+Warsaw,,Poland,52.22977,21.01178,Europe/Warsaw
+Washington,District of Columbia,USA,38.89511,-77.03637,America/New_York
+Watford,,England,51.65531,-0.39602,Europe/London
+West Bromwich,,England,52.51868,-1.9945,Europe/London
+Wien,,Austria,48.20849,16.37208,Europe/Vienna
+Wolfsburg,,Germany,52.42452,10.7815,Europe/Berlin
+Wolverhampton,,England,52.58547,-2.12296,Europe/London
+Yerevan,,Armenia,40.17765,44.5126,Asia/Yerevan
+Zagreb,,Croatia,45.81444,15.97798,Europe/Zagreb

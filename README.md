@@ -87,6 +87,11 @@ min EV 3%, quarter Kelly, 2% cap. What changes per sport:
 | MLB | normal | moneyline | starting pitcher form, ballpark run environment, slow team rating |
 | EPL / MLS / UCL | Poisson goals | 3-way moneyline | draws priced directly; UCL keeps ratings across seasons |
 
+NCAAB also uses conference games. Shown on matchup pages but kept out of the models (the backtest got no
+more accurate with them): travel distance, time-zone shift and altitude for every league but EPL, conference
+game for NCAAF, and starter names for NHL/MLB. Venue locations come from `history/places.csv`, built from
+ESPN venue cities by `fetch_history.py` when `geonamescache` is installed (a local-only dependency).
+
 Official picks per league: only markets whose out-of-sample ROI stays above zero at 95% confidence on 200+ bets
 (the bar NFL totals cleared), and only bets with EV up to 15% (the NFL backtest showed bigger "edges" lose).
 About 25 league-markets are tested, so one can pass by luck: live CLV is the real judge.

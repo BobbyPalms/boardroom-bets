@@ -107,13 +107,18 @@ def rows_from(data):
         h, a = teams["home"], teams["away"]
         done = ((comp.get("status") or ev.get("status") or {}).get("type") or {}).get("completed", False)
         sp = lambda c: ((c.get("probables") or [{}])[0].get("athlete") or {})
+        venue = comp.get("venue") or {}
+        addr = venue.get("address") or {}
         row = dict(game_id=ev["id"], season=season.get("year"), season_type=season.get("type"),
                    start=ev.get("date"), gameday=(ev.get("date") or "")[:10],
                    home_id=h["team"].get("id"), away_id=a["team"].get("id"),
                    home_team=h["team"].get("abbreviation"), away_team=a["team"].get("abbreviation"),
                    home_score=num(h.get("score")) if done else None, away_score=num(a.get("score")) if done else None,
-                   neutral=int(bool(comp.get("neutralSite"))), venue_id=(comp.get("venue") or {}).get("id"),
-                   home_sp=sp(h).get("id"), away_sp=sp(a).get("id"))
+                   neutral=int(bool(comp.get("neutralSite"))), venue_id=venue.get("id"),
+                   venue_city=addr.get("city"), venue_state=addr.get("state"), venue_country=addr.get("country"),
+                   conf_game=int(bool(comp.get("conferenceCompetition"))),
+                   home_sp=sp(h).get("id"), away_sp=sp(a).get("id"),
+                   home_sp_name=sp(h).get("displayName"), away_sp_name=sp(a).get("displayName"))
         out.append(row)
     return out
 
@@ -123,7 +128,8 @@ def fetch(league, full=False):
     old = pd.read_csv(path, dtype={"game_id": str, "home_id": str, "away_id": str, "home_sp": str, "away_sp": str}) \
         if path.exists() and not full else None
     start = START
-    if old is not None and old.home_score.notna().any():
+    rescan = old is not None and "venue_city" not in old  # new columns: rescan every date, keep the odds we have
+    if old is not None and not rescan and old.home_score.notna().any():
         start = date.fromisoformat(old.loc[old.home_score.notna(), "gameday"].max()) - timedelta(days=3)
     end = date.today() + timedelta(days=7)
     sport = LEAGUES[league]
@@ -161,7 +167,57 @@ def fetch(league, full=False):
     print(f"{league}: {len(df)} rows, {len(urls)} days, {len(odds_urls)} odds requests; per season:\n{cov.to_string()}")
 
 
+PLACES = OUT / "places.csv"
+COUNTRY = {"USA": "US", "United States": "US", "England": "GB", "Scotland": "GB", "Wales": "GB",
+           "Northern Ireland": "GB", "Czech Republic": "CZ", "Russia": "RU", "Turkey": "TR", "South Korea": "KR"}
+VENUE = ["venue_city", "venue_state", "venue_country"]
+CA = {"ON", "QC", "BC", "AB", "MB", "SK", "NS", "NB", "NL", "PE"}
+
+
+def place_key(city, state, country):
+    """ESPN writes 'Denver, Colorado' / 'Charlotte, NC' / 'London, England': split to city, state, country."""
+    city, state, country = (x if isinstance(x, str) else "" for x in (city, state, country))
+    if "," in city:
+        city, rest = (x.strip() for x in city.split(",", 1))
+        state = state or rest
+    return city, state, country
+
+
+def geocode():
+    """history/places.csv: venue city -> lat, lon, IANA time zone (largest geonames city of that name)."""
+    import geonamescache
+    gc = geonamescache.GeonamesCache()
+    states = {v["name"]: k for k, v in gc.get_us_states().items()}
+    iso = {v["name"]: k for k, v in gc.get_countries().items()} | COUNTRY
+    by_name = {}
+    for c in gc.get_cities().values():
+        for n in {c["name"], *c["alternatenames"]}:
+            by_name.setdefault(n.lower(), []).append(c)
+    old = pd.read_csv(PLACES, keep_default_na=False) if PLACES.exists() else pd.DataFrame(columns=["city", "state", "country"])
+    seen = set(zip(old.city, old.state, old.country))
+    keys = {place_key(*k) for f in OUT.glob("*.csv") if set(VENUE) <= set(pd.read_csv(f, nrows=0))
+            for k in pd.read_csv(f, usecols=VENUE)[VENUE].itertuples(index=False)} - seen
+    rows = []
+    for city, state, country in sorted(keys):
+        st = states.get(state, state)
+        cc = iso.get(country) or ("US" if st in gc.get_us_states() else "CA" if st in CA else "")
+        cand = [c for c in by_name.get(city.lower().replace("st.", "saint"), []) + by_name.get(city.lower(), [])
+                if (not cc or c["countrycode"] == cc) and (cc != "US" or not st or c["admin1code"] == st)]
+        if not cand and cc == "US" and st:  # shortcut: town too small for geonames -> its state's largest city
+            cand = [c for c in gc.get_cities().values() if c["countrycode"] == "US" and c["admin1code"] == st]
+        best = max(cand, key=lambda c: c["population"]) if cand else {}
+        rows.append(dict(city=city, state=state, country=country, lat=best.get("latitude"),
+                         lon=best.get("longitude"), tz=best.get("timezone")))
+    if rows:
+        pd.concat([old, pd.DataFrame(rows)]).to_csv(PLACES, index=False)
+    print(f"places: {len(rows)} new, {sum(r['lat'] is None for r in rows)} not found")
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "--full"]
     for lg in args or LEAGUES:
         fetch(lg, full="--full" in sys.argv)
+    try:
+        geocode()
+    except ImportError:  # shortcut: geonamescache is a dev-only install, so CI leaves new venues unlocated
+        print("geonamescache not installed: new venues keep no location (pip install geonamescache)")
