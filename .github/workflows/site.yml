@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "*/30 * * * *"   # refresh lines, model picks and ESPN snapshots every 30 min
+    - cron: "*/30 * * * *"   # refresh lines, model picks (all sports) and ESPN snapshots every 30 min
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,14 @@ jobs:
         with:
           node-version: "22"
       - run: pip install pandas numpy scikit-learn
+      # Other sports' history: committed snapshot + newest results from the last run's cache
+      - uses: actions/cache@v4
+        with:
+          path: history
+          key: history-${{ github.run_id }}
+          restore-keys: history-
       - run: python model.py refresh
+      - run: python fetch_history.py       # incremental: only days since the last finished game, plus next 7
       - run: python test_model.py          # leakage + odds-math checks gate every deploy
       - run: node site/selfcheck.js
       - run: python export_site.py

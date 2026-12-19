@@ -1,4 +1,4 @@
-# Sports betting model (NFL first)
+# Sports betting model (NFL + 9 more leagues)
 
 Honest starting point: no model beats sportsbooks "day in and day out" on every market. Sharp books
 are close to efficient. Winners find a small edge in a few markets, prove it with closing-line value
@@ -9,8 +9,8 @@ built around that.
 
 `site/` is a static site rebuilt every 30 minutes by `.github/workflows/site.yml`:
 - **Live board**: every league's games (ESPN scoreboard), odds, no-vig probabilities. Click a game for the
-  matchup page. NFL games show the model's projected score, per-side probability, EV, stake and official picks.
-  Other sports show the market-implied view only (no model yet).
+  matchup page. Every league with a model shows the projected score, per-side probability, EV, stake, the
+  sport's key factors, and official picks for markets that passed the backtest bar (see below).
 - **Lab**: backtest tuner (min EV, markets, seasons, Kelly, max stake, recomputed in the browser) and the
   live bet tracker toward 200 bets with CLV. Tracker data lives in your browser; export the CSV often.
   The CSV uses the same columns as `clv.py`'s `bets.csv`.
@@ -25,6 +25,8 @@ Setup once: in the repo's Settings > Pages, set Source to "GitHub Actions". Data
 | `clv.py` | Live ledger: log the price you got and the closing price. Reports avg CLV, beat-close %, ROI |
 | `test_model.py` | Self-checks: odds math, grading, and a no-look-ahead leakage test |
 | `export_site.py` | Writes `site/data/` (NFL picks, backtest bets, ESPN snapshots) for the website |
+| `fetch_history.py` | ESPN scores + closing lines (2017+) for NCAAF, NBA, NCAAB, WNBA, NHL, MLB, EPL, MLS, UCL -> `history/<league>.csv` |
+| `sports.py` | The NFL recipe for every other league, tuned per sport (table below). Walk-forward backtest, picks |
 | `stadiums.csv` | Venue lat/lon, time zone, elevation for the travel/time-zone/altitude features |
 | `games.csv` | nflverse data 1999-2026: scores, closing spread/total/moneyline and prices |
 
@@ -69,3 +71,28 @@ python test_model.py
 4. Add injury/QB-change data. The model has no idea when a starter is out, which is its biggest blind spot on early lines.
 
 Bet only what you can afford to lose. Check that betting is legal where you are.
+
+## Other sports (`sports.py`)
+
+Same recipe as NFL: Elo + scoring form + the closing market line -> ridge regression, walk-forward by season,
+min EV 3%, quarter Kelly, 2% cap. What changes per sport:
+
+| League | Scoring model | Market anchor | Sport-specific factors |
+|---|---|---|---|
+| NBA | normal | spread | back-to-backs, 3 games in 4 nights, rest days |
+| WNBA | normal | spread | back-to-backs, rest days |
+| NCAAB | normal | spread | big home court, neutral sites, hard off-season reset (roster turnover) |
+| NCAAF | normal | spread | home field, neutral sites (bowls), bye weeks, hard off-season reset |
+| NHL | Poisson goals | moneyline | starting goalie form, back-to-backs; OT/shootout split by strength |
+| MLB | normal | moneyline | starting pitcher form, ballpark run environment, slow team rating |
+| EPL / MLS / UCL | Poisson goals | 3-way moneyline | draws priced directly; UCL keeps ratings across seasons |
+
+Official picks per league: only markets whose out-of-sample ROI stays above zero at 95% confidence on 200+ bets
+(the bar NFL totals cleared), and only bets with EV up to 15% (the NFL backtest showed bigger "edges" lose).
+About 25 league-markets are tested, so one can pass by luck: live CLV is the real judge.
+
+```
+python fetch_history.py          # incremental download (Actions does this every 30 min)
+python sports.py backtest nba    # or no league for all
+python sports.py picks
+```

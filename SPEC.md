@@ -26,6 +26,16 @@ Vanilla JS ES modules, no frameworks, no CDN deps. Hash routes: `#/live` (defaul
 `pick: true` = EV >= min_ev AND market in pick_markets (the model's official pick). Any numeric field may be null.
 Join NFL ESPN events to these games by `espn` == ESPN event id (string compare).
 
+### `data/<league>.json` (every other league)
+Same shape as `nfl.json` plus `why` (what the sport's model weighs), `settings.max_ev`, `draw_ml`, `p_draw`
+(soccer), `book`. `espn` = ESPN event id. Bets may include `side: "draw"` (3-way soccer moneyline).
+
+### `data/backtest_<league>.json`
+Same shape as `backtest.json`; `mae` may also carry `brier_model` / `brier_market` (home-win Brier score).
+
+### `data/models.json`
+`{"generated", "leagues": {"<id>": {"why", "dist", "pick_markets", "markets": {"total": {"bets","roi","lo","hi","win"}}, ...}}}`
+
 ### `data/backtest.json`
 ```json
 {"generated": "ISO", "mae": {"margin_model": 10.06, "margin_market": 10.02, "total_model": 10.46, "total_market": 10.48},
