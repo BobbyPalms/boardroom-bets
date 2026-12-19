@@ -148,7 +148,7 @@ def fetch(league, full=False):
     with ThreadPoolExecutor(THREADS) as pool:
         odds = pd.DataFrame([parse_odds(d.get("items", [])) for d in pool.map(get, odds_urls)],
                             index=need, columns=ODDS_COLS)
-    new = new.astype({"book": object})
+    new = new.astype(dict.fromkeys(ODDS_COLS, object))  # pandas 3.1 refuses None into float columns
     new.loc[need, ODDS_COLS] = odds
     df = pd.concat([old, new]) if old is not None else new
     df = df.drop_duplicates("game_id", keep="last").sort_values(["gameday", "game_id"])
