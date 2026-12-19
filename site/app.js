@@ -150,11 +150,13 @@ function projected(g) {
   return { home: (g.pred_total + g.pred_margin) / 2, away: (g.pred_total - g.pred_margin) / 2 };
 }
 
+const pickLabel = league => (models[league]?.settings?.trial ? 'MODEL PICK (trial)' : 'MODEL PICK');
+
 function card(e, league) {
   const g = modelFor(league, e), p = projected(g), o = e.odds, started = e.status.state !== 'pre';
   return h('a', { class: 'card', href: `#/game/${league}/${encodeURIComponent(e.id)}` },
     h('div', { class: 'meta' }, h('span', {}, statusText(e)),
-      g?.bets?.some(b => b.pick) ? h('span', { class: 'badge pick' }, 'MODEL PICK') : null),
+      g?.bets?.some(b => b.pick) ? h('span', { class: 'badge pick' }, pickLabel(league)) : null),
     teamRow(e.away, started), teamRow(e.home, started),
     h('div', { class: 'odds' },
       o.details ? h('span', {}, o.details) : null, isNum(o.ou) ? h('span', {}, `O/U ${o.ou}`) : null,
@@ -180,9 +182,12 @@ async function viewGame(league, id, stale) {
   if (g && p) main.append(h('p', {}, `Projected score: ${g.away} ${p.away.toFixed(1)} – ${g.home} ${p.home.toFixed(1)} (margin ${g.pred_margin.toFixed(1)}, total ${g.pred_total.toFixed(1)})`));
   main.append(h('h2', {}, 'Markets'), marketTable(e, league, g));
   if (mdl?.why) main.append(h('p', { class: 'mute' }, `What drives this sport's model: ${mdl.why}`));
-  if (g) main.append(h('p', { class: mdl?.settings?.pick_markets?.length ? 'mute' : 'warn' },
-    mdl?.settings?.pick_markets?.length ? `Official picks for this sport: ${mdl.settings.pick_markets.join(', ')} (other markets show model numbers only).`
-      : 'No official picks for this sport: no market beat the closing line in the backtest. Model numbers are for research.'),
+  const st = mdl?.settings, roi = summary?.leagues?.[league]?.markets?.[st?.pick_markets?.[0]]?.roi;
+  if (g) main.append(h('p', { class: st?.trial || !st?.pick_markets?.length ? 'warn' : 'mute' },
+    !st?.pick_markets?.length ? 'No picks for this sport yet: not enough backtest bets. Model numbers are for research.'
+      : st.trial ? `Trial picks for this sport: ${st.pick_markets.join(', ')}, its best backtest market` +
+        (isNum(roi) ? ` (ROI ${(roi * 100).toFixed(1)}%)` : '') + ', which has not yet beaten the closing line. Log them to test it live.'
+        : `Official picks for this sport: ${st.pick_markets.join(', ')} (other markets show model numbers only).`),
     h('h2', {}, 'Model features'), featureTable(g.features, league));
   else main.append(h('p', { class: 'warn' }, mdl ? 'The model has no line for this game yet: market-implied view only.'
     : 'No model data for this sport yet: market-implied view only.'));
@@ -215,7 +220,7 @@ function marketTable(e, league, g) {
         h('td', { class: 'num' }, r.dec ? fmtAm(decimalToAmerican(r.dec)) : '–'), h('td', { class: 'num' }, pct(nv)),
         ...(g ? [h('td', { class: 'num' }, pct(r.p)), h('td', { class: 'num' }, signedEl(r.ev)),
           h('td', { class: 'num' }, isNum(r.stake) ? r.stake.toFixed(2) : '–'),
-          h('td', {}, r.pick ? h('span', { class: 'badge pick' }, 'MODEL PICK') : null)] : []),
+          h('td', {}, r.pick ? h('span', { class: 'badge pick' }, pickLabel(league)) : null)] : []),
         h('td', {}, h('button', { type: 'button', 'aria-label': `Log bet: ${r.bet}`, onclick: () => {
           draft = { sport: league, event: `${e.away.abbr} @ ${e.home.abbr}`, bet: r.bet, market: r.market,
             odds_taken: r.dec ? decimalToAmerican(r.dec) : '', model_p: isNum(r.p) ? +r.p.toFixed(4) : '', model_ev: isNum(r.ev) ? +r.ev.toFixed(4) : '' };
@@ -501,11 +506,13 @@ function settingsPanel() {
   const L = summary?.leagues;
   return h('div', { class: 'panel' }, L
     ? h('div', { class: 'scroll' }, h('table', {},
-      h('thead', {}, h('tr', {}, ['League', 'Official pick markets', 'What the model weighs'].map(t => h('th', {}, t)))),
+      h('thead', {}, h('tr', {}, ['League', 'Pick markets', 'What the model weighs'].map(t => h('th', {}, t)))),
       h('tbody', {}, LEAGUES.filter(l => L[l.id]).map(l => h('tr', {}, h('td', {}, l.label),
-        h('td', {}, L[l.id].pick_markets?.length ? L[l.id].pick_markets.join(', ') : 'none yet'), h('td', {}, L[l.id].why ?? ''))))))
+        h('td', {}, L[l.id].pick_markets?.length ? L[l.id].pick_markets.join(', ') + (L[l.id].trial ? ' (trial)' : '') : 'none yet'),
+        h('td', {}, L[l.id].why ?? ''))))))
     : h('p', { class: 'mute' }, 'models.json unavailable.'),
     h('p', { class: 'mute' }, 'A market gets official picks only when its backtest ROI stays above zero at 95% confidence on 200+ bets. ' +
+      'Sports without one get trial picks in their best-backtesting market, to test live. ' +
       'Min EV 3%, max EV 15% (bigger "edges" lost in the backtest), quarter Kelly, 2% cap. ' +
       'Settings change in model.py (NFL) and sports.py (other sports); the site rebuilds automatically.'));
 }

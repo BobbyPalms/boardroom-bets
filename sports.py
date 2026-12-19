@@ -410,6 +410,13 @@ def pick_markets(stats):
     return sorted(k for k, v in stats.get("markets", {}).items() if v["bets"] >= MIN_PICK_BETS and v["lo"] > 0)
 
 
+def trial_markets(stats):
+    """No proven market yet: trial picks in the sport's best-backtesting market (200+ bets), so live
+    results can build up. Labelled 'trial' on the site: its backtest ROI did not clear the bar."""
+    ok = {k: v for k, v in stats.get("markets", {}).items() if v["bets"] >= MIN_PICK_BETS}
+    return [max(ok, key=lambda k: ok[k]["roi"])] if ok else []
+
+
 def report(league):
     f = load(league)
     bets, comp = walk_forward(f, league)
