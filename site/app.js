@@ -31,7 +31,7 @@ const maker = ns => (tag, props = {}, ...kids) => {
     else if (v === true) e.setAttribute(k, '');
     else if (v !== false && v != null) e.setAttribute(k, v);
   }
-  e.append(...kids.flat().filter(k => k != null && k !== false));
+  e.append(...kids.flat(Infinity).filter(k => k != null && k !== false));
   return e;
 };
 const h = maker('http://www.w3.org/1999/xhtml');
@@ -298,7 +298,7 @@ function tuner(box) {
     });
     out.replaceChildren(
       h('div', { class: 'scroll' }, h('table', {},
-        h('thead', {}, h('tr', {}, ['Market', 'Bets', 'Win %', 'ROI', '95% CI'].map((t, i) => h('th', { class: i ? 'num' : '' }, t)))),
+        h('thead', {}, h('tr', {}, ['Market', 'Bets', 'Win % (no pushes)', 'ROI', '95% CI'].map((t, i) => h('th', { class: i ? 'num' : '' }, t)))),
         h('tbody', {}, groups.map(([name, rs]) => {
           const st = stats(rs.map(r => r.profit));
           return h('tr', {}, h('td', {}, name), h('td', { class: 'num' }, st.n), h('td', { class: 'num' }, pct(st.win)),
